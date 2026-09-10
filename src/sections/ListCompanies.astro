@@ -1,0 +1,173 @@
+---
+import CardCompany from "@/components/CardCompany.astro";
+import type { OrganizationEnum, PagesEnum, State } from "@/types";
+import type { CollectionEntry } from "astro:content";
+import { marked } from "marked";
+import { categoryLink } from "@/helpers/category-links";
+import { categoryName } from "@/helpers/category-name";
+import NearRelatedPlaces from "./NearRelatedPlaces.astro";
+import LinkToMap from "@/components/LinkToMap.astro";
+import Disclaimer from "@/components/Disclaimer.astro";
+import NearRelatedLinks from "./NearRelatedLinks.astro";
+import AdDownH2 from "@/components/ads/AdDownH2.astro";
+
+interface Props {
+  heading: string;
+  paragraph: string;
+  companies: CollectionEntry<OrganizationEnum>[];
+  city: string;
+  typeBusiness: OrganizationEnum;
+  currentState: State;
+  relatedPlaces: CollectionEntry<PagesEnum>[];
+  relatedLinks: CollectionEntry<PagesEnum>[];
+  withPricing?: boolean;
+}
+
+const {
+  heading,
+  paragraph,
+  companies,
+  city,
+  typeBusiness,
+  currentState,
+  relatedPlaces,
+  relatedLinks,
+  withPricing,
+} = Astro.props;
+---
+
+<section class="companies-section">
+  <div class="section-header">
+    <h2>{heading}</h2>
+    <AdDownH2 />
+    <p set:html={marked(paragraph)} />
+  </div>
+
+  <LinkToMap
+    typeBusiness={typeBusiness}
+    currentState={currentState}
+    city={city}
+  />
+
+  <ol class="companies-list">
+    {
+      companies.map((company, i) => (
+        <li class="company-item">
+          <CardCompany
+            company={company}
+            position={i + 1}
+            currentState={currentState}
+            city={city}
+            withPricing={withPricing}
+          />
+
+          {i === 1 && relatedPlaces.length > 0 && (
+            <NearRelatedPlaces city={city} placesPages={relatedPlaces} />
+          )}
+          {i === 2 && relatedLinks.length > 0 && (
+            <div>
+              <a
+                href={`/${categoryLink(typeBusiness)}/#by-state`}
+                class="to-state-link"
+              >
+                {categoryName(typeBusiness)} en otras ciudades
+              </a>
+              <div class="related-links-wrapper">
+                <NearRelatedLinks
+                  relatedLinks={relatedLinks}
+                  businessType={typeBusiness}
+                  currentState={currentState}
+                />
+              </div>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <Disclaimer />
+</section>
+
+<style>
+  .companies-section {
+    max-width: 824px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header p {
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+
+  .companies-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+  }
+
+  .company-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  .links-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .related-links-wrapper {
+    margin: 0.5rem 0;
+    background-color: #fbefe5;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .to-state-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--secondary-color), #3a6ea5);
+    margin-top: 2.5rem;
+    padding: 0.8rem 0.6rem;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .to-state-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  @media (min-width: 500px) {
+    .links-wrapper {
+      flex-wrap: nowrap;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .companies-section {
+      padding: 0 1.5rem;
+    }
+  }
+</style>

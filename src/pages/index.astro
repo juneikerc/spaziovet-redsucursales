@@ -1,0 +1,110 @@
+---
+import HeroHomePage from "@/sections/HeroHomePage.astro";
+import WebsiteSchemaOrg from "@/seo/WebsiteSchemaOrg.astro";
+import FeaturesHomePage from "@/sections/FeaturesHomePage.astro";
+import CategoriesHomePage from "@/sections/CategoriesHomePage.astro";
+import HowItWorks from "@/sections/HowItWorks.astro";
+import ContactHomePage from "@/sections/ContactHomePage.astro";
+import { OrganizationEnum } from "@/types";
+import { getCollection } from "astro:content";
+import { getRandomIndices } from "@/helpers/get-random-indices";
+import FaqsVariant from "@/components/FaqsVariant.astro";
+import AboutUsHomePage from "@/sections/AboutUsHomePage.astro";
+import TestimonialSection from "@/sections/TestimonialSection.astro";
+import LayoutAdManager from "@/layouts/LayoutAdManager.astro";
+// Get all collections
+const reviewsLocksmiths = await getCollection(OrganizationEnum.Locksmiths);
+const reviewsElectricians = await getCollection(OrganizationEnum.Electricians);
+const reviewsPlumbers = await getCollection(OrganizationEnum.Plumbers);
+
+// Number of reviews to display per category
+const reviewsPerCategory = 6;
+
+// Generate random indices for each collection
+const locksmithsIndices = getRandomIndices(
+  reviewsLocksmiths.length,
+  reviewsPerCategory,
+);
+const electriciansIndices = getRandomIndices(
+  reviewsElectricians.length,
+  reviewsPerCategory,
+);
+const plumbersIndices = getRandomIndices(
+  reviewsPlumbers.length,
+  reviewsPerCategory,
+);
+---
+
+<LayoutAdManager
+  title="Spaziovet.net: Encuentra profesionales de confianza para tu hogar"
+  description="Conectamos a familias en Estados unidos con expertos verificados en servicios para el hogar. Rápido, seguro y eficiente."
+  slug="/"
+  withAnchorAd={true}
+>
+  <WebsiteSchemaOrg
+    headline="Spaziovet.net: Encuentra profesionales de confianza para tu hogar"
+    slot="website"
+  />
+  <HeroHomePage />
+  <FeaturesHomePage />
+  <CategoriesHomePage />
+  <HowItWorks />
+  <TestimonialSection />
+  <AboutUsHomePage />
+  <FaqsVariant
+    heading="Preguntas frecuente acerca de spaziovet.net"
+    faqs={[
+      {
+        question: "¿Qué es Spaziovet.net?",
+        answer:
+          "Spaziovet.net es un directorio en línea diseñado para ayudarte a encontrar servicios confiables de reparación y mantenimiento del hogar. Desde electricistas y plomeros hasta cerrajeros y otros expertos, ofrecemos información detallada y actualizada de los mejores profesionales en tu área.",
+      },
+      {
+        question: "¿Cómo encuentro un servicio en mi área?",
+        answer:
+          "Puedes buscar servicios en tu área utilizando nuestra barra de búsqueda o explorando nuestras categorías. Solo ingresa tu ubicación y encuentra los profesionales disponibles cerca de ti.",
+      },
+      {
+        question: "¿Los servicios listados en Spaziovet.net están verificados?",
+        answer:
+          "Nos esforzamos por mantener una base de datos precisa y actualizada. Aunque no verificamos personalmente cada servicio, recopilamos reseñas y valoraciones de usuarios para ayudarte a tomar decisiones informadas.",
+      },
+      {
+        question: "¿Puedo dejar una reseña sobre un servicio?",
+        answer:
+          "Próximamente incluiremos la opción de dejar reseñas en nuestro sitio. Mientras tanto, te sugerimos verificar el perfil de Google Business del proveedor para leer o dejar reseñas sobre su trabajo.",
+      },
+      {
+        question: "¿Cómo puedo agregar mi negocio a Spaziovet.net?",
+        answer:
+          "Si tienes un negocio relacionado con la reparación y el mantenimiento del hogar y deseas aparecer en nuestro directorio, visita nuestra sección de Contacto y completa el formulario para registrarte.",
+      },
+      {
+        question: "¿Hay algún costo por utilizar Spaziovet.net?",
+        answer:
+          "No, Spaziovet.net es completamente gratuito para los usuarios que buscan servicios. Nuestro objetivo es facilitar el acceso a servicios de calidad para el hogar de forma accesible y rápida.",
+      },
+      {
+        question: "¿Cómo puedo contactar al equipo de Spaziovet.net?",
+        answer:
+          "Si tienes alguna pregunta, sugerencia o inquietud, puedes contactarnos a través de nuestra página de Contacto. Estamos aquí para ayudarte a resolver cualquier duda.",
+      },
+      {
+        question: "¿Cómo se actualiza la información en Spaziovet.net?",
+        answer:
+          "Nuestro equipo trabaja continuamente para mantener la información lo más precisa y actualizada posible. También animamos a los propietarios de negocios a actualizar sus datos regularmente.",
+      },
+      {
+        question: "¿Qué tipos de servicios puedo encontrar en Spaziovet.net?",
+        answer:
+          "Actualmente contamos con categorías de electricistas, plomeros y cerrajeros, pero estamos en constante expansión para incluir más servicios de reparación y mantenimiento para el hogar.",
+      },
+      {
+        question: "¿Cómo puedo obtener un presupuesto de un servicio?",
+        answer:
+          "Para obtener un presupuesto, te recomendamos contactar directamente con el profesional o negocio a través de la información de contacto que aparece en su perfil en Spaziovet.net.",
+      },
+    ]}
+  />
+  <ContactHomePage />
+</LayoutAdManager>

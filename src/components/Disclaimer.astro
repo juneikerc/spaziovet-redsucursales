@@ -1,0 +1,50 @@
+---
+import { websiteData } from "../website/config";
+---
+
+<div class="warning-disclaimer">
+  <span class="warning-icon">⚠️</span>
+  <p>
+    <strong>Nota importante:</strong>
+    {websiteData.siteName} es un directorio informativo que conecta a usuarios con
+    proveedores de servicios. No participamos en las transacciones ni garantizamos
+    la calidad de los servicios ofrecidos. Te recomendamos verificar la información
+    y evaluar al proveedor antes de contratar.
+  </p>
+</div>
+
+<style>
+  .warning-disclaimer {
+    background-color: #FFE5B4; /* naranja claro */
+    color: #C24100; /* naranja oscuro */
+    border: 1px solid #FF9800; /* borde naranja fuerte */
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 3.5rem;
+    display: flex;
+    align-items: center;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .warning-icon {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+    color: #FF9800; /* naranja vivo */
+  }
+
+  .warning-disclaimer p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .warning-disclaimer strong {
+    font-weight: bold;
+  }
+  .warning-disclaimer a {
+    color: #FF9800;
+    text-decoration: underline dotted;
+    word-break: break-all;
+    font-weight: 500;
+  }
+</style>

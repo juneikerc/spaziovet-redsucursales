@@ -1,0 +1,188 @@
+---
+import Click from "@/icons/Click.astro";
+import Map from "@/icons/Map.astro";
+import { OrganizationEnum, type State } from "@/types";
+
+interface Props {
+  typeBusiness: OrganizationEnum;
+  currentState: State;
+  city: string;
+}
+
+const { typeBusiness, currentState, city } = Astro.props;
+
+const bussinesName = (type: OrganizationEnum) => {
+  switch (type) {
+    case OrganizationEnum.Plumbers:
+      return "plomeros";
+    case OrganizationEnum.Locksmiths:
+      return "cerrajeros";
+    case OrganizationEnum.Electricians:
+      return "electricistas";
+    default:
+      return "";
+  }
+};
+---
+
+<a
+  rel="nofollow"
+  class="to-map-link"
+  href={`/map/#${encodeURIComponent(typeBusiness)}_${encodeURIComponent(currentState.name)}_${encodeURIComponent(city)}`}
+>
+  <div class="content-wrapper">
+    <div class="icon-container map-icon">
+      <Map />
+    </div>
+    <span class="link-text"
+      >VER MAPA de {bussinesName(typeBusiness)} cerca de mí</span
+    >
+    <div class="icon-container click-icon">
+      <Click />
+    </div>
+  </div>
+  <div class="pulse-effect"></div>
+</a>
+
+<style>
+  .to-map-link {
+    display: block;
+    position: relative;
+    background: linear-gradient(135deg, var(--primary-color), #e9d5cf);
+    border-radius: 12px;
+    color: var(--dark-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 4rem;
+    padding: 0;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(226, 95, 90, 0.25);
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .to-map-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(226, 95, 90, 0.35);
+  }
+
+  .to-map-link:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px 15px rgba(226, 95, 90, 0.2);
+  }
+
+  .content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .map-icon {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    padding: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .to-map-link:hover .map-icon {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  .click-icon {
+    animation: pulse 2s infinite;
+  }
+
+  .to-map-link:hover .click-icon {
+    animation: wiggle 1s ease infinite;
+  }
+
+  .link-text {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    position: relative;
+  }
+
+  .link-text::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--dark-text);
+    transition: width 0.3s ease;
+  }
+
+  .to-map-link:hover .link-text::after {
+    width: 100%;
+  }
+
+  .pulse-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      circle,
+      transparent 70%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .to-map-link:hover .pulse-effect {
+    opacity: 1;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(10deg);
+    }
+    75% {
+      transform: rotate(-10deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .to-map-link {
+      font-size: 1rem;
+    }
+
+    .content-wrapper {
+      padding: 0.75rem 1rem;
+    }
+  }
+</style>

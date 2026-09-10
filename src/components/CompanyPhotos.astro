@@ -1,0 +1,42 @@
+---
+interface Props {
+  images: string;
+  companyName: string;
+}
+
+const { images, companyName } = Astro.props;
+const companyImages = JSON.parse(images) as {
+  title: string;
+  image: string;
+}[];
+---
+
+<div class="images-wrapper">
+  {
+    companyImages.map((image, i) => (
+      <img
+        src={image.image}
+        alt={`Foto ${i + 1} de ${companyName} fuente ${image.title}`}
+        width={300}
+        height={300}
+        decoding="async"
+        loading="lazy"
+      />
+    ))
+  }
+</div>
+
+<style>
+  .images-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: scroll;
+  }
+
+  .images-wrapper img {
+    width: 300px;
+    object-fit: cover;
+    height: 100%;
+    border-radius: 8px;
+  }
+</style>

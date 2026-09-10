@@ -1,0 +1,278 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import { formatBreadcrumb } from "@/helpers/format-breadcrumb";
+import LayoutAdManager from "@/layouts/LayoutAdManager.astro";
+import Conclusion from "@/sections/Conclusion.astro";
+import Faqs from "@/sections/Faqs.astro";
+import HeroListPage from "@/sections/HeroListPage.astro";
+import ListCompanies from "@/sections/ListCompanies.astro";
+import { statesData } from "@/website/states";
+import { OrganizationEnum, PagesEnum, type State } from "@/types";
+import WebPageSchemaOrg from "@/seo/WebPageSchemaOrg.astro";
+import { divideLinksByIndex } from "@/helpers/divide-links-by-index";
+import { isEmpty } from "@/helpers/isEmpty";
+import Open24HoursDropdown from "@/components/Open24HoursDropdown.astro";
+import { randomNumberInRange } from "@/helpers/random-number-in-range";
+import PricingTable from "@/components/PricingTable.astro";
+import { groupRelatedPlaces } from "@/helpers/groupRelatedPlaces";
+
+export const getStaticPaths = (async () => {
+  const locksmithsBusiness = await getCollection(OrganizationEnum.Locksmiths);
+  const pages = await getCollection(PagesEnum.Locksmiths);
+
+  return pages.map((page, i) => {
+    const currentState = statesData.find(
+      (state) =>
+        state.name.toLowerCase() === page.data.state?.toLowerCase() ||
+        state.abbreviation.toLowerCase() === page.data.state?.toLowerCase()
+    );
+
+    const nearCitiesPages = pages
+      .filter(
+        (item) =>
+          item.data.state === currentState?.name ||
+          item.data.state === currentState?.abbreviation
+      )
+      .filter((item) => item.data.url !== page.data.url);
+
+    const nearPagesInThisState = divideLinksByIndex(nearCitiesPages, i);
+
+    return {
+      params: { city: page.data.url?.split("/").filter((el: string) => el)[1] },
+      props: {
+        mainHeading: page.data.main_heading,
+        title: page.data.title,
+        description: page.data.description,
+        intro: page.data.intro,
+        transient: page.data.transient,
+        faqs: page.data.faqs,
+        conclusion: page.data.conclusion,
+        currentState,
+        city: page.data.city,
+        canonicalPath: `${page.data.url}`,
+        companies: locksmithsBusiness
+          .filter(
+            (company) =>
+              company.data.city?.toLowerCase() ===
+                page.data.city?.toLowerCase() &&
+              (company.data.state?.toLowerCase() ===
+                currentState?.name.toLowerCase() ||
+                company.data.state?.toLowerCase() ===
+                  currentState?.abbreviation.toLowerCase())
+          )
+          .sort((a, b) => b.data.rating - a.data.rating),
+        // .filter((_, i) => i < 26),
+        nearPagesInThisState,
+        withPricing: page.data.pricing ? true : false,
+        pricing: page.data.pricing,
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const {
+  mainHeading,
+  title,
+  description,
+  intro,
+  transient,
+  faqs,
+  conclusion,
+  canonicalPath,
+  companies,
+  currentState,
+  nearPagesInThisState,
+  city,
+  withPricing,
+  pricing,
+} = Astro.props;
+
+const breadcrumbData = formatBreadcrumb(canonicalPath);
+
+const open24Hours = companies.filter((item) => {
+  if (!isEmpty(item.data.opening_hours)) {
+    return (item.data.opening_hours as any).lunes[0].includes("24 horas");
+  }
+});
+
+const imagePath = `/cerrajeros-${randomNumberInRange(1, 5)}.webp`;
+
+const relatedPlaces = await Promise.all(
+  groupRelatedPlaces(PagesEnum.Locksmiths).map(async (item) => {
+    const elem = await getCollection(item, ({ data }) => {
+      return (
+        data.city?.toLowerCase() === city?.toLowerCase() &&
+        (data.state?.toLowerCase() === currentState?.name.toLowerCase() ||
+          data.state?.toLowerCase() ===
+            currentState?.abbreviation.toLowerCase())
+      );
+    });
+
+    return elem[0];
+  })
+);
+---
+
+<LayoutAdManager
+  title={title.replaceAll("{num}", `${companies.length}`)}
+  slug={canonicalPath}
+  description={description.replaceAll("{num}", `${companies.length}`)}
+  ogType="article"
+  ogImage={imagePath}
+>
+  <WebPageSchemaOrg
+    headline={mainHeading.replaceAll("{num}", `${companies.length}`)}
+    description={intro}
+    breadcrumb={breadcrumbData}
+    slug={canonicalPath}
+    slot="webpage"
+    transient={transient}
+    listLocalBusiness={companies}
+  />
+  <HeroListPage
+    heading={mainHeading.replaceAll("{num}", `${companies.length}`)}
+    intro={intro}
+    breadcrumbData={breadcrumbData}
+    stateImage={`/states-flags/${currentState?.image}.webp`}
+    imageName={imagePath}
+    pageType={PagesEnum.Locksmiths}
+  />
+  {
+    open24Hours.length > 0 && (
+      <Open24HoursDropdown
+        companies={open24Hours}
+        type={OrganizationEnum.Locksmiths}
+      />
+    )
+  }
+  <ListCompanies
+    heading={transient.heading}
+    paragraph={transient.paragraph}
+    companies={companies}
+    city={city as string}
+    currentState={currentState as State}
+    typeBusiness={OrganizationEnum.Locksmiths}
+    relatedPlaces={relatedPlaces.filter((item) => item)}
+    relatedLinks={nearPagesInThisState}
+    withPricing={withPricing}
+  />
+  {
+    withPricing && (
+      <PricingTable
+        pricing={pricing as any}
+        city={city as string}
+        state={currentState?.abbreviation as string}
+        type={OrganizationEnum.Locksmiths}
+      />
+    )
+  }
+
+  <Faqs heading={faqs.faqs_heading} faqs={faqs.faqs} />
+
+  <Conclusion heading={conclusion.heading} content={conclusion.content} />
+</LayoutAdManager>
+
+<style is:inline>
+  /* MODAL DIALOG STYLES */
+  .modal-button {
+    background-color: var(--secondary-cta-background);
+    border: none;
+    padding: 10px 2rem;
+    /* font-size: 16px; */
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-button:hover {
+    background-color: #e5e5e5;
+  }
+
+  /* Estilos para el modal */
+  .dialog {
+    position: fixed;
+    top: 0;
+    right: 0;
+    border: none;
+    border-radius: 10px;
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 0;
+    margin: 0;
+  }
+
+  .dialog[open] {
+    display: flex;
+    margin: 0 auto;
+    background-color: rgba(141, 141, 141, 0);
+
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  /* Estilos para el contenido del modal */
+  .dialog-box {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); */
+    max-width: 800px;
+    margin: 40px auto;
+    min-width: 280px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Estilos para el formulario de cierre del modal */
+  .dialog-box > div {
+    text-align: right;
+    padding-top: 10px;
+  }
+
+  .dialog-action {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    color: white;
+  }
+
+  .dialog-action:hover {
+    background-color: #e5e5e5;
+    color: var(--dark-text);
+  }
+
+  /* Estilos responsivos */
+  @media (max-width: 768px) {
+    .dialog-box {
+      max-width: 90%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .dialog > div {
+      max-width: 100%;
+      padding: 10px;
+    }
+    .dialog-action {
+      padding: 5px 10px;
+    }
+  }
+
+  /* #################### */
+</style>

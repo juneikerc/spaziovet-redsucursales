@@ -1,0 +1,236 @@
+---
+import type { OrganizationEnum } from "@/types";
+import type { CollectionEntry } from "astro:content";
+import { statesData } from "@/website/states";
+import type { State } from "@/types";
+import { formatSlug } from "@/helpers/format-slug";
+import { categoryLink } from "@/helpers/category-links";
+import { normalizeCompanyId } from "@/helpers/normalize-company-id";
+
+/**
+ * Componente PopularReviews
+ * Props:
+ * - heading: string
+ * - paragraph: string
+ * - reviewsPages: Array<{ data: { url: string, name: string, thumbnail: string, rating: number, review_count: number } }>
+ */
+export interface Props {
+  heading: string;
+  paragraph: string;
+  reviewsPages: CollectionEntry<OrganizationEnum>[];
+  typeBusiness: OrganizationEnum;
+}
+
+const { heading, paragraph, reviewsPages, typeBusiness } = Astro.props;
+---
+
+<section class="max-width-1324">
+  <h2>{heading}</h2>
+  <p>{paragraph}</p>
+  <div class="reviews-grid">
+    {
+      reviewsPages.map((review) => {
+        const currentState = statesData.find(
+          (state: State) =>
+            state.name.toLowerCase() === review.data.state?.toLowerCase() ||
+            state.abbreviation.toLowerCase() ===
+              review.data.state?.toLowerCase()
+        );
+
+        return (
+          <a
+            class="review-card"
+            href={`/${categoryLink(typeBusiness)}/${formatSlug(review.data.city as string)}-${formatSlug(currentState?.abbreviation as string)}/#${normalizeCompanyId(
+              review.data.name
+            )}`}
+            title={review.data.name}
+            tabindex="0"
+          >
+            <div class="review-thumb-wrap">
+              <img
+                class="review-thumb"
+                src={review.data.thumbnail}
+                alt={review.data.name}
+                decoding="async"
+                loading="lazy"
+              />
+            </div>
+            <div class="review-info">
+              <h3 class="review-title">{review.data.name}</h3>
+              <div class="review-rating">
+                <svg
+                  class="star"
+                  width="17"
+                  height="17"
+                  viewBox="0 0 20 20"
+                  fill="#fbbf24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M10 15.27L16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z" />
+                </svg>
+                <span>{review.data.rating}</span>
+                <span class="review-count">({review.data.review_count})</span>
+              </div>
+            </div>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+
+  section h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dark-text);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  section p {
+    color: #64748b;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 1rem;
+    border: 1px solid #e2e8f0;
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.04),
+      0 6px 16px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.3s ease;
+    outline: none;
+  }
+
+  .review-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), #06b6d4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .review-card:hover,
+  .review-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.08),
+      0 16px 32px rgba(0, 0, 0, 0.12);
+    border-color: var(--primary-color);
+  }
+
+  .review-card:hover::before,
+  .review-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  .review-thumb-wrap {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .review-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .review-card:hover .review-thumb {
+    transform: scale(1.05);
+  }
+
+  .review-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .review-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.2s ease;
+  }
+
+  .review-card:hover .review-title {
+    color: var(--primary-color);
+  }
+
+  .review-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #fefce8 0%, #fef3c7 100%);
+    padding: 0.4rem 0.75rem;
+    border-radius: 2rem;
+    width: fit-content;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #92400e;
+  }
+
+  .star {
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(251, 191, 36, 0.4));
+  }
+
+  .review-count {
+    color: #a16207;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 640px) {
+    section h2 {
+      font-size: 1.5rem;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .review-thumb-wrap {
+      height: 160px;
+    }
+  }
+</style>

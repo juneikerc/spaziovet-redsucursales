@@ -1,0 +1,84 @@
+---
+import { marked } from "marked";
+
+interface Props {
+  faqs_heading: string;
+  faqs: any[];
+  width_class?: string;
+}
+
+const { faqs_heading, faqs, width_class = "max-width-824" } = Astro.props;
+
+// onClick="toggleFaq('faq-${index}')"
+---
+
+<section class={`faq-container ${width_class}`}>
+  <h2 class="faq-heading">{faqs_heading}</h2>
+
+  {
+    faqs.map((faq, index) => (
+      <div class="faq-item" id={`faq-${index}`}>
+        <h3 class="faq-question">{faq.question}</h3>
+        <div set:html={marked(faq.answer)} class="faq-answer" />
+      </div>
+    ))
+  }
+</section>
+
+<script>
+  document.querySelectorAll(".faq-item").forEach((elem) => {
+    elem.addEventListener("click", (e) => {
+      // Asegura que siempre se obtenga el elemento `.faq-item` aunque se haga clic en el hijo.
+      const item = (e.target as HTMLDivElement).closest(".faq-item");
+      if (item) {
+        item.classList.toggle("active");
+      }
+    });
+  });
+</script>
+
+<style>
+  .faq-container {
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 3px
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-family: "Arial", sans-serif;
+  }
+
+  .faq-heading {
+    /* text-align: center; */
+    font-size: 2rem;
+    color: var(--dark-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .faq-item:hover {
+    background-color: #eaeaea;
+  }
+
+  .faq-question {
+    font-weight: bold;
+    color: var(--dark-text);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    color: #666;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 10rem;
+    padding-top: 0.5rem;
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import RightArrow from "@/icons/RightArrow.astro";
+
+interface Props {
+  items: {
+    link: string;
+    anchor: string;
+  }[];
+  style?: string;
+  whiteText?: boolean;
+}
+
+const { items, style, whiteText } = Astro.props;
+---
+
+<nav style={style}>
+  <ol>
+    {
+      items.map((item, i) => (
+        <li>
+          <a
+            href={item.link as string}
+            style={
+              whiteText ? "color: var(--white-text)" : "color: var(--dark-text)"
+            }
+          >
+            <span>{item.anchor.toLowerCase()}</span>
+          </a>
+
+          {i !== items.length - 1 && <RightArrow />}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 0.4rem;
+  }
+
+  li {
+    margin: 0;
+    display: flex;
+    padding: 0;
+    gap: 0.1rem;
+    /* align-items: center; */
+  }
+
+  li a {
+    font-size: 0.9rem;
+    font-weight: 900;
+  }
+</style>

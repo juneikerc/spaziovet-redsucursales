@@ -1,0 +1,54 @@
+---
+interface Props {
+  services: any;
+}
+
+const { services } = Astro.props;
+---
+
+<div class="services-tags-wrapper">
+  <ul class="services-tags">
+    {services.map((service: string) => <li>{service}</li>)}
+  </ul>
+</div>
+
+<style>
+  .services-tags-wrapper {
+    width: 100%;
+    margin: 2rem 0;
+    padding: 0;
+    background: none;
+  }
+  ul.services-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  ul.services-tags li {
+    background: var(--tag-background, #f3f6fa);
+    color: var(--tag-text, #222e3a);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 7px;
+    font-size: 1rem;
+    padding: 0.38em 1em;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition:
+      background 0.15s,
+      border 0.15s;
+    display: flex;
+    align-items: center;
+    box-shadow: none;
+    cursor: default;
+    min-height: 2.1em;
+  }
+  ul.services-tags li:hover {
+    background: #e9f1fb;
+    border-color: #b5d2f0;
+  }
+</style>

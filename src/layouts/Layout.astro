@@ -1,0 +1,397 @@
+---
+import Header from "@/components/Header.astro";
+import { websiteData } from "@/website/config";
+import Footer from "@/components/Footer.astro";
+// import CookieConsentBanner from "@/components/CookieConsentBanner.astro";
+import HeadSitemaps from "@/components/HeadSitemaps.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  noIndex?: boolean;
+  slug?: string;
+  ogImage?: string;
+  ogType?: string;
+}
+
+const { title, description, noIndex, slug, ogImage, ogType } = Astro.props;
+
+// <CookieConsentBanner />
+---
+
+<!doctype html>
+<html lang="es-US">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width" />
+    <link
+      rel="icon"
+      type="image/vnd.microsoft.icon"
+      href="/favicon.ico"
+      sizes="48x48"
+    />
+    <meta name="google-site-verification" content="LpAAZgLLOU6g0eHj6bSLpWEwSDPNn-N-8m_h-qoVhhY" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    {slug && <link rel="canonical" href={`${websiteData.url}${slug}`} />}
+    {noIndex && <meta name="robots" content="noindex" />}
+    <!-- OpenGraph Meta Tags -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType || "website"} />
+    {slug && <meta property="og:url" content={`${websiteData.url}${slug}`} />}
+    <meta property="og:site_name" content={websiteData.siteName} />
+    {
+      ogImage && (
+        <meta property="og:image" content={`${websiteData.url}${ogImage}`} />
+      )
+    }
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {
+      ogImage && (
+        <meta name="twitter:image" content={`${websiteData.url}${ogImage}`} />
+      )
+    }
+    <HeadSitemaps />
+
+    <slot name="website" />
+    <slot name="webpage" />
+  </head>
+  <body>
+    <Header />
+
+    <main>
+      <slot />
+    </main>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3833126112632805"
+     crossorigin="anonymous"></script>
+    {import.meta.env.PROD && (
+    <script is:inline type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "srrjh55onj");
+  </script>
+    )}
+    <Footer />
+    
+  </body>
+</html>
+<style is:global>
+  :root {
+    --primary-color: #f38257;
+    --secondary-color: #3468e7;
+    --tertiary-color: #cddcee;
+    --dark-background: #0c3464;
+    --primary-background-color: #faf8f7;
+
+    --secondary-background-color: #dfe7fc;
+    --primary-cta-background: #056ff3;
+    --secondary-cta-background: #f7ede8;
+    --box-shadow-rgba: rgba(109, 164, 226, 0.5);
+    --white-text: #fffdfd;
+    --gray-text: #5c6f85;
+    --dark-text: #0c3464;
+    --dark-text-2: #0d2847;
+    --link-color: #883413;
+
+    --base-font-size: 16px;
+    --h1-size: 2.1rem;
+    --h2-size: 1.6rem;
+    --h3-size: 1.2rem;
+    --h4-size: 1rem;
+    --p-font-size: 0.9rem;
+
+    --max-width-724: 724px;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --base-font-size: 17px;
+      --h1-size: 2.3rem;
+      --h2-size: 1.9rem;
+      --h3-size: 1.4rem;
+      --h4-size: 1.1rem;
+      --p-font-size: 0.9rem;
+    }
+  }
+
+  @font-face {
+    font-family: Roboto;
+    src:
+      url("../fonts/Roboto-Light.ttf") format("truetype"),
+      local("Helvetica Neue Bold"),
+      local("HelveticaNeue-Bold");
+
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: Ikaros;
+    src:
+      url("../fonts/Ikaros-Regular.otf") format("otf")
+        local("Helvetica Neue Bold"),
+      local("HelveticaNeue-Bold");
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--gray-text);
+    background: var(--primary-background-color);
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  img,
+  video,
+  svg {
+    height: auto;
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+    color: var(--dark-text);
+    font-family: Ikaros, Arial, Helvetica, sans-serif;
+  }
+
+  h1 {
+    font-size: var(--h1-size);
+  }
+
+  h2 {
+    font-size: var(--h2-size);
+  }
+
+  h3 {
+    font-size: var(--h3-size);
+  }
+
+  h4 {
+    font-size: var(--h4-size);
+  }
+
+  p {
+    text-wrap: pretty;
+    line-height: 1.63;
+    margin: 1rem 0;
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  li {
+    margin: 1rem 0;
+    margin-left: 1.5rem;
+    padding: 0 0.3rem;
+    line-height: 1.6;
+  }
+
+  strong {
+    color: var(--dark-text-2);
+  }
+
+  .related-cluster {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 50px;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--dark-text-2);
+    font-weight: bold;
+    box-shadow: 0 0 1px 0 var(--dark-text);
+    border-radius: 8px 8px 0 0;
+  }
+  .related-cluster span {
+    padding: 0.5rem;
+  }
+
+  .related-cluster img {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    height: 100%;
+  }
+
+  .grid-clusters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    gap: 1rem;
+  }
+
+  .max-width-724 {
+    max-width: 724px;
+    margin: 1rem auto;
+    padding: 0 0.5rem;
+  }
+  .max-width-824 {
+    max-width: 824px;
+    margin: 1rem auto;
+    padding: 0 0.5rem;
+  }
+
+  .max-width-1124 {
+    max-width: 1124px;
+    padding: 0 0.5rem;
+    margin: 0 auto;
+  }
+  .max-width-1224 {
+    max-width: 1224px;
+    padding: 0 0.5rem;
+    margin: 0 auto;
+  }
+  .max-width-1324 {
+    max-width: 1324px;
+    padding: 0 0.5rem;
+    margin: 0 auto;
+  }
+  .rich-text-wrapper img {
+    width: 100%;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .prices-table {
+    width: 100%;
+    height: 1px;
+    background-image: linear-gradient(
+      to right,
+      #b41c44 0%,
+      #2b93ee 100%,
+      #78b2e8 50%
+    );
+    margin: 2rem 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  /* Estilos para la cabecera de la tabla */
+  thead {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+  }
+
+  thead th {
+    padding: 10px;
+    /* text-align: center; */
+    text-align: left;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  thead th strong {
+    /* display: block; */
+  }
+
+  thead th:last-child {
+    margin-right: 1rem;
+  }
+
+  @media (min-width: 624px) {
+    thead th:last-child {
+      margin-right: 4rem;
+    }
+  }
+
+  /* thead th:first-child {
+    background-color: blanchedalmond;
+    margin-left: 8rem;
+  } */
+
+  /* Estilos para las celdas de la tabla */
+  tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.9rem;
+  }
+
+  th span,
+  td span {
+    font-size: 16px;
+    font-weight: bold;
+    vertical-align: middle;
+  }
+
+  /* Estilos para los títulos de pros y cons en dispositivos móviles */
+  @media (max-width: 768px) {
+    th span,
+    td span {
+      font-size: 14px;
+    }
+  }
+
+  /* Estilos para la tabla en dispositivos móviles */
+  @media (max-width: 480px) {
+    table {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    thead th {
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    tbody td {
+      padding: 5px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::after,
+    *::before {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+      transition: none;
+    }
+  }
+</style>

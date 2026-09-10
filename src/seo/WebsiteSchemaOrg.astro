@@ -1,0 +1,26 @@
+---
+import { websiteData } from "@/website/config";
+
+interface Props {
+  headline: string;
+}
+
+const { headline } = Astro.props;
+
+const data = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: websiteData.siteName,
+  url: websiteData.url,
+  about: websiteData.description,
+  headline: headline,
+  inLanguage: "es",
+  publisher: {
+    "@type": "Organization",
+    name: websiteData.siteName,
+    logo: `${websiteData.url}/spaziovet-logo.png`,
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

@@ -1,0 +1,68 @@
+---
+import { PagesEnum } from "@/types";
+import type { CollectionEntry } from "astro:content";
+import electricianImg from "@/icons/electrician.svg";
+import plumberImg from "@/icons/plumber.svg";
+import locksmithImg from "@/icons/locksmiths.svg";
+import { categoryNameByPages } from "@/helpers/category-name";
+
+interface Props {
+  page: CollectionEntry<PagesEnum>;
+}
+
+const { page } = Astro.props;
+
+const anchorText = categoryNameByPages(page.collection as PagesEnum);
+
+const getIcon = (collection: PagesEnum) => {
+  switch (collection) {
+    case PagesEnum.Plumbers:
+      return {
+        alt: "icono de plomeros",
+        src: plumberImg.src,
+      };
+      break;
+    case PagesEnum.Electricians:
+      return {
+        alt: "icono de electricistas",
+        src: electricianImg.src,
+      };
+      break;
+
+    case PagesEnum.Locksmiths:
+      return {
+        alt: "icono de cerrajeros",
+        src: locksmithImg.src,
+      };
+      break;
+  }
+};
+
+const icon = getIcon(page.collection as PagesEnum);
+---
+
+<a href={page.data.url}>
+  <img src={icon.src} alt={icon.alt} />
+  {anchorText} en {page.data.city}
+</a>
+
+<style>
+  a {
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    box-shadow: 0 0 1px 0 var(--primary-color);
+    border-radius: 10px;
+  }
+
+  a img {
+    height: 44px;
+  }
+
+  a span {
+    font-size: 1rem;
+  }
+</style>

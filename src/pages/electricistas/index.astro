@@ -1,0 +1,118 @@
+---
+import HeroCategory from "@/components/heros/HeroCategory.astro";
+import { formatBreadcrumb } from "@/helpers/format-breadcrumb";
+import LayoutAdManager from "@/layouts/LayoutAdManager.astro";
+import ClusterNavigation from "@/sections/ClusterNavigation.astro";
+import WebPageSchemaOrg from "@/seo/WebPageSchemaOrg.astro";
+import { OrganizationEnum, PagesEnum } from "@/types";
+import { statesData } from "@/website/states";
+import { getCollection } from "astro:content";
+import { marked } from "marked";
+import FeatureList from "@/components/FeatureList.astro";
+import StepByStep from "@/components/StepByStep.astro";
+import FaqsVariant from "@/components/FaqsVariant.astro";
+import { getRandomIndices } from "@/helpers/get-random-indices";
+import PopularReviews from "@/sections/PopularReviews.astro";
+import CallToAction from "@/components/CallToAction.astro";
+import CategoryCalculatorLink from "@/components/CategoryCalculatorLink.astro";
+
+const categoryPage = await getCollection("category-pages", ({ data }) => {
+  return data.category === "electrician";
+});
+
+const electriciansPages = await getCollection(PagesEnum.Electricians);
+
+const renderStates = statesData.filter((state) => {
+  const pages = electriciansPages.filter(
+    (page) =>
+      page.data.state?.toLowerCase() === state.name.toLowerCase() ||
+      page.data.state?.toLowerCase() === state.abbreviation.toLowerCase()
+  );
+
+  return pages.length > 0;
+});
+
+const {
+  main_heading,
+  title,
+  description,
+  intro,
+  url,
+  main_cities,
+  main_reviews,
+  how_to_use,
+  faqs,
+  features,
+  call_to_action,
+} = categoryPage[0].data;
+
+const breadcrumbData = formatBreadcrumb(url);
+
+const categoryContent = marked(categoryPage[0].body);
+
+const reviewsElectricians = await getCollection(OrganizationEnum.Electricians);
+
+// Number of reviews to display per category
+const reviewsPerCategory = 8;
+
+// Generate random indices for each collection
+const electriciansIndices = getRandomIndices(
+  reviewsElectricians.length,
+  reviewsPerCategory
+);
+
+const reviewsElectriciansRandom = reviewsElectricians.filter((_, index) =>
+  electriciansIndices.includes(index)
+);
+---
+
+<LayoutAdManager
+  title={title}
+  description={description}
+  slug={url}
+  withAnchorAd={true}
+>
+  <WebPageSchemaOrg
+    headline={main_heading}
+    description={description}
+    slug={url}
+    breadcrumb={breadcrumbData}
+    slot="webpage"
+  />
+  <HeroCategory
+    heading={main_heading}
+    intro={intro}
+    categoryType={PagesEnum.Electricians}
+    breadcrumb={breadcrumbData}
+  />
+
+  <FeatureList features={features} />
+
+  <ClusterNavigation
+    heading={main_cities.heading}
+    content={main_cities.paragraph}
+    businessName="Técnicos Electricistas"
+    businessNameVariant="Electricistas"
+    statesData={renderStates}
+    pages={electriciansPages}
+  />
+  <CategoryCalculatorLink category="electricistas" />
+
+  <PopularReviews
+    heading={main_reviews.heading}
+    paragraph={main_reviews.paragraph}
+    reviewsPages={reviewsElectriciansRandom}
+    typeBusiness={OrganizationEnum.Electricians}
+  />
+
+  <StepByStep
+    steps={how_to_use.steps}
+    heading={how_to_use.heading}
+    paragraph={how_to_use.paragraph}
+  />
+
+  <div class="max-width-1324" set:html={categoryContent} />
+
+  <FaqsVariant faqs={faqs.faqs} heading={faqs.faqs_heading} />
+  <CallToAction content={call_to_action} />
+</LayoutAdManager>

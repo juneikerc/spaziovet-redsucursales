@@ -1,0 +1,123 @@
+---
+interface Props {
+  openingHours: any;
+}
+
+const { openingHours } = Astro.props;
+
+// <th>Monday</th>
+// <th>Tuesday</th>
+// <th>Wednesday</th>
+// <th>Thursday</th>
+// <th>Friday</th>
+// <th>Saturday</th>
+// <th>Sunday</th>
+
+// <td>{openingHours.Monday[0]}</td>
+// <td>{openingHours.Tuesday[0]}</td>
+// <td>{openingHours.Wednesday[0]}</td>
+// <td>{openingHours.Thursday[0]}</td>
+// <td>{openingHours.Friday[0]}</td>
+// <td>{openingHours.Saturday[0]}</td>
+// <td>{openingHours.Sunday[0]}</td>
+---
+
+<div class="table-container">
+  <table>
+    {/* head */}
+    <thead>
+      <tr>
+        <th>Lunes</th>
+        <th>Martes</th>
+        <th>Miércoles</th>
+        <th>Jueves</th>
+        <th>Viernes</th>
+        <th>Sábado</th>
+        <th>Domingo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {/* row 1 */}
+      <tr>
+        <td>{openingHours["lunes"][0]}</td>
+        <td>{openingHours["martes"][0]}</td>
+        <td>{openingHours["miércoles"][0]}</td>
+        <td>{openingHours["jueves"][0]}</td>
+        <td>{openingHours["viernes"][0]}</td>
+        <td>{openingHours["sábado"][0]}</td>
+        <td>{openingHours["domingo"][0]}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Estilos para la tabla */
+
+  .table-container {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  /* Estilos para la cabecera de la tabla */
+  thead {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #ddd;
+  }
+
+  thead th {
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  /* Estilos para las celdas de la tabla */
+  tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  /* Estilos para los iconos de pros y cons en las celdas */
+
+  /* Estilos para los iconos de pros y cons */
+
+  /* Estilos para los títulos de pros y cons */
+  th span,
+  td span {
+    font-size: 16px;
+    font-weight: bold;
+    vertical-align: middle;
+  }
+
+  /* Estilos para los títulos de pros y cons en dispositivos móviles */
+  @media (max-width: 768px) {
+    th span,
+    td span {
+      font-size: 14px;
+    }
+  }
+
+  /* Estilos para la tabla en dispositivos móviles */
+  @media (max-width: 480px) {
+    table {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    thead th {
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    tbody td {
+      padding: 5px;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import { SearchHomePage } from "@/components/SearchHomePage";
+---
+
+<section>
+  <div class="hero-text max-width-1324">
+    <h1 class="hero-title">
+      Spaziovet.net: Encuentra profesionales de confianza para tu hogar
+    </h1>
+    <p>
+      Descubre la forma más sencilla y segura de solucionar cualquier
+      inconveniente en tu hogar. En Spaziovet.net te conectamos con expertos
+      verificados en una amplia variedad de servicios. Nuestro objetivo es que
+      encuentres, en minutos, profesionales confiables cerca de ti, con reseñas
+      reales y disponibilidad inmediata, para que cuides tu espacio y tu
+      tranquilidad en todo momento.
+    </p>
+  </div>
+
+  <div class="hero-box">
+    <SearchHomePage />
+    <p class="small-p">
+      <small>Encuentra profesionales confiables en tu área</small>
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    height: 100%;
+    width: 100%;
+
+    padding: 2rem 0.5rem 4rem 0.5rem;
+
+    background: rgb(88, 88, 92);
+    background: linear-gradient(
+      135deg,
+      #ffa3a5,
+      #ff9966,
+      var(--primary-color),
+      #f1cda7
+    );
+  }
+
+  .hero-box {
+    max-width: 924px;
+    margin: 0 auto;
+    border-radius: 8px;
+    z-index: 10;
+    width: 100%;
+  }
+
+  .hero-text {
+    padding: 1rem;
+    text-align: center;
+    color: var(--dark-text-2);
+  }
+
+  .hero-title {
+    text-align: center;
+    font-size: 1.8rem;
+  }
+
+  .small-p {
+    text-align: center;
+    margin: 1rem 0;
+    color: var(--dark-text-2);
+  }
+</style>

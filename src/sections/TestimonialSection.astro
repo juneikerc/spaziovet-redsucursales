@@ -1,0 +1,166 @@
+---
+import { websiteData } from "@/website/config";
+const testimonials = [
+  {
+    quote: `Encontrar un electricista confiable en Miami fue muy fácil con ${websiteData.siteName}. ¡La plataforma es súper intuitiva y rápida!`,
+    name: "María R.",
+    location: "Miami, FL",
+    avatar: "/images/maria-r.webp",
+    profession: "Maestra",
+    service: "Reparación eléctrica",
+  },
+  {
+    quote: `Necesitaba un plomero de urgencia y ${websiteData.siteName} me salvó. Encontré un profesional excelente en minutos. ¡Totalmente recomendado!`,
+    name: "Carlos B.",
+    location: "Chicago, IL",
+    avatar: "/images/carlos-b.webp",
+    profession: "Ingeniero de software",
+    service: "Plomería",
+  },
+  {
+    quote:
+      "Tener a disposición una gran cantidad de cerrajeros en mi ciudad me ayudó a superar una situación crítica cuando mi puerta estaba cerrada y no podía entrar a mi casa. Un recurso invaluable para propietarios.",
+    name: "Laura M.",
+    location: "Los Ángeles, CA",
+    avatar: "/images/laura-m.webp",
+    profession: "Diseñadora gráfica",
+    service: "Cerrajería",
+  },
+  {
+    quote: `Cuando necesitaba mudarme a un nuevo hogar, ${websiteData.siteName} me ayudo en la busqueda de empresas confiables para poder moverme con tranquilidad todas mis pertenencias. El trabajo quedó impecable y a un precio justo.`,
+    name: "Daniel T.",
+    location: "Houston, TX",
+    avatar: "/images/daniel-t.webp",
+    profession: "Contador",
+    service: "Servicios de mudanza",
+  },
+];
+---
+
+<section class="testimonials-section">
+  <div class="container">
+    <h2>
+      ¿Qué opinan nuestros usuarios sobre {websiteData.siteName}?
+    </h2>
+    <p class="subtitle">
+      Opiniones de clientes que encontraron servicios confiables para su hogar.
+    </p>
+    <div class="testimonials-grid">
+      {
+        testimonials.map((testimonial) => (
+          <div class="testimonial-card">
+            <div class="testimonial-avatar">
+              <img
+                src={testimonial.avatar}
+                alt={`Avatar of ${testimonial.name}`}
+                loading="lazy"
+              />
+            </div>
+            <blockquote class="testimonial-quote">
+              <p>"{testimonial.quote}"</p>
+            </blockquote>
+            <cite class="testimonial-cite">
+              <span class="name">{testimonial.name}</span>
+              <span class="location">{testimonial.location}</span>
+            </cite>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    padding: 3rem 1rem;
+    background-color: #fafbfc;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .testimonials-section h2 {
+    font-size: var(--h2-size);
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .testimonials-section .highlight {
+    color: var(--primary-color);
+  }
+
+  .subtitle {
+    font-size: var(--p-font-size, 1rem);
+    color: var(--gray-text);
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .testimonial-card {
+    background-color: var(--primary-background-color, #fff);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--box-shadow-rgba, rgba(0, 0, 0, 0.08));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .testimonial-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .testimonial-quote {
+    font-size: 1rem;
+    color: var(--gray-text);
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding: 0 1rem;
+  }
+
+  .testimonial-quote p {
+    margin: 0;
+  }
+
+  .testimonial-cite {
+    font-style: normal;
+  }
+
+  .testimonial-cite .name {
+    display: block;
+    font-weight: bold;
+    color: var(--dark-text-2);
+    font-size: 1rem;
+  }
+
+  .testimonial-cite .location {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+  }
+</style>

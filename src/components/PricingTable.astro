@@ -1,0 +1,115 @@
+---
+import { categoryName } from "@/helpers/category-name";
+import { randomNumberInRange } from "@/helpers/random-number-in-range";
+import { marked } from "marked";
+import { OrganizationEnum } from "@/types";
+import AdInView from "@/components/ads/AdInView";
+
+interface Props {
+  pricing: {
+    heading: string;
+    pricing_table: string;
+  };
+  city: string;
+  state: string;
+  type: OrganizationEnum;
+}
+
+const { pricing, city, state, type } = Astro.props;
+const htmlTable = marked.parse(pricing.pricing_table);
+
+const getHeadingVariant = (state: string, city: string) => {
+  return [
+    `¿Cuáles son los precios de ${categoryName(type)} en ${city}, ${state}?`,
+    `Descubre los precios de ${categoryName(type)} en ${city}, ${state}`,
+    `Tarifas promedio de ${categoryName(type)} en ${city}, ${state}`,
+    `Precios de ${categoryName(type)} en ${city}, ${state}`,
+    `¿Cuánto cuesta contratar ${categoryName(type)} en ${city}, ${state}?`,
+    `Costos típicos de ${categoryName(type)} en ${city}, ${state}`,
+    `¿Cuáles son los precios de ${categoryName(type)} en ${city}, ${state}?`,
+  ][randomNumberInRange(0, 6)];
+};
+---
+
+<section
+  id="prices"
+  itemscope
+  itemtype="https://schema.org/Table"
+  class="pricing-section"
+>
+  <h2 itemprop="about">{getHeadingVariant(state, city)}</h2>
+  <AdInView />
+  <div class="pricing-table" set:html={htmlTable} />
+</section>
+
+<style>
+  .pricing-section {
+    margin: 3rem auto;
+    padding: 2rem 1rem;
+    max-width: 800px;
+    background-color: var(--background-color-secondary);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  }
+
+  .pricing-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .pricing-table :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .pricing-table :global(thead) {
+    /* background-color: var(--primary-color); */
+    color: var(--light-text);
+  }
+
+  .pricing-table :global(th) {
+    padding: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .pricing-table :global(th:first-child) {
+    border-top-left-radius: 8px;
+  }
+
+  .pricing-table :global(th:last-child) {
+    border-top-right-radius: 8px;
+  }
+
+  .pricing-table :global(tbody tr) {
+    border-bottom: 1px solid var(--primary-color);
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  .pricing-table :global(tbody tr:last-child) {
+    border-bottom: none;
+  }
+
+  .pricing-table :global(tbody tr:nth-child(even)) {
+    background-color: var(--background-color-tertiary);
+  }
+
+  .pricing-table :global(tbody tr:hover) {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .pricing-table :global(td) {
+    padding: 1rem;
+    color: var(--dark-text);
+  }
+
+  .pricing-table :global(td:last-child) {
+    font-weight: 500;
+    color: var(--dark-text);
+  }
+</style>

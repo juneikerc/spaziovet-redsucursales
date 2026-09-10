@@ -1,0 +1,15 @@
+---
+import { marked } from "marked";
+
+interface Props {
+  heading: string;
+  content: string;
+}
+
+const { heading, content } = Astro.props;
+---
+
+<section class="max-width-824">
+  <h2>{heading}</h2>
+  <div set:html={marked(content)} />
+</section>

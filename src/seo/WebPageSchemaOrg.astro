@@ -1,0 +1,83 @@
+---
+import type { OrganizationEnum } from "@/types";
+import { websiteData } from "@/website/config";
+import type { CollectionEntry } from "astro:content";
+import { companySchemaOrg } from "./companySchemaOrg";
+
+interface Props {
+  headline: string;
+  description: string;
+  slug: string;
+  breadcrumb?: {
+    link: string;
+    anchor: string;
+  }[];
+  individualLocalBusiness?: CollectionEntry<OrganizationEnum>;
+  listLocalBusiness?: CollectionEntry<OrganizationEnum>[];
+  transient?: {
+    heading: string;
+    paragraph: string;
+  };
+}
+
+const {
+  headline,
+  description,
+  slug,
+  breadcrumb,
+  individualLocalBusiness,
+  listLocalBusiness,
+  transient,
+} = Astro.props;
+
+// mainEntity: {
+//       "@type": "ItemList",
+//       name: transient?.heading,
+//       description: transient?.paragraph,
+//       itemListElement: listLocalBusiness.map((item, i) => ({
+//         "@type": "ListItem",
+//         position: i + 1,
+//         item: companySchemaOrg(item),
+//       })),
+//     },
+
+const data = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  headline: headline,
+  description: description,
+  url: `${websiteData.url}${slug}`,
+  ...(breadcrumb && {
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumb.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.anchor,
+        item: `${websiteData.url}${item.link}`,
+      })),
+    },
+  }),
+  ...(individualLocalBusiness && {
+    mainEntity: companySchemaOrg(individualLocalBusiness),
+  }),
+  ...(listLocalBusiness && {
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: listLocalBusiness.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: companySchemaOrg(item),
+      })),
+    },
+  }),
+  author: {
+    "@type": "Organization",
+    name: websiteData.siteName,
+    url: websiteData.url,
+    logo: `${websiteData.url}/spaziovet-logo.png`,
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

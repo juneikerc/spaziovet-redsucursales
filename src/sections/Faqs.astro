@@ -1,0 +1,202 @@
+---
+import { marked } from "marked";
+
+interface Props {
+  heading: string;
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
+}
+
+const { heading, faqs } = Astro.props;
+---
+
+<section class="faqs-section">
+  <div class="faqs-container">
+    <h2 class="section-heading">{heading}</h2>
+    <div class="faqs-wrapper">
+      {
+        faqs.map((faq, index) => (
+          <details class="faq-item" id={`faq-${index}`}>
+            <summary class="faq-question">
+              <h3>{faq.question}</h3>
+              <div class="icon-container">
+                <span class="icon-plus">+</span>
+                <span class="icon-minus">−</span>
+              </div>
+            </summary>
+            <div class="faq-answer" set:html={marked(faq.answer)} />
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faqs-section {
+    background: linear-gradient(135deg, #fafbfc, #f5f7fa);
+    padding: 5rem 1rem;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative elements */
+  .faqs-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 10% 20%, rgba(var(--link-color-rgb), 0.03) 0%, transparent 20%),
+                     radial-gradient(circle at 90% 80%, rgba(var(--secondary-color-rgb), 0.03) 0%, transparent 20%);
+    z-index: 1;
+  }
+
+  .faqs-container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--dark-text), var(--link-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .faqs-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .faq-item {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+  }
+
+  .faq-item:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .faq-item[open] {
+    border-left: 4px solid var(--link-color);
+  }
+
+  .faq-question {
+    padding: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    position: relative;
+  }
+
+  .faq-question::marker,
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    padding-right: 2rem;
+    color: var(--dark-text);
+    transition: color 0.2s ease;
+  }
+
+  .faq-item[open] .faq-question h3 {
+    color: var(--link-color);
+  }
+
+  .icon-container {
+    position: absolute;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-plus,
+  .icon-minus {
+    position: absolute;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: all 0.3s ease;
+    color: var(--gray-text);
+  }
+
+  .icon-plus {
+    opacity: 1;
+  }
+
+  .icon-minus {
+    opacity: 0;
+  }
+
+  .faq-item[open] .icon-plus {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  .faq-item[open] .icon-minus {
+    opacity: 1;
+    color: var(--link-color);
+  }
+
+  .faq-answer {
+    padding: 0 1.5rem 1.5rem;
+    color: var(--gray-text);
+    line-height: 1.6;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .faq-answer p {
+    margin-top: 0;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .faqs-section {
+      padding: 3rem 1rem;
+    }
+
+    .section-heading {
+      margin-bottom: 2rem;
+    }
+
+    .faq-question h3 {
+      font-size: 1rem;
+      padding-right: 1.5rem;
+    }
+  }
+</style>

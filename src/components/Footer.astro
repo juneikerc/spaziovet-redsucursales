@@ -1,0 +1,194 @@
+---
+import {
+  categoriesLinks,
+  legalLinks,
+  aboutLinks,
+  contactLinks,
+} from "@/website/footer-links";
+---
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-column">
+      <strong class="footer-title">
+        <img
+          src="/spaziovet-logo-footer.png"
+          width={259}
+          height={57}
+          alt="spaziovet logo footer"
+        />
+      </strong>
+      <div class="brand-info">
+        <p>
+          Encuentra empresas y profesionales para atender las necesidades e
+          imprevistos que se presenten en tu hogar. Desde electricistas,
+          plomeros, locksmiths hasta empresas de mudanzas.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <nav>
+        <strong class="footer-title">Servicios</strong>
+        {
+          categoriesLinks.map((item) => (
+            <a class="footer-link" href={item.url}>
+              {item.anchor}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer-column">
+      <nav>
+        <strong class="footer-title">Nosotros</strong>
+        {
+          aboutLinks.map((item) => (
+            <a class="footer-link" href={item.url}>
+              {item.anchor}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer-column">
+      <nav>
+        <strong class="footer-title">Enlaces legales</strong>
+        {
+          legalLinks.map((item) => (
+            <a class="footer-link" href={item.url}>
+              {item.anchor}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="footer-column">
+      <nav>
+        <strong class="footer-title">Como ponerte en contacto</strong>
+        {
+          contactLinks.map((item, i) => (
+            <a class="footer-link media-link" href={item.url}>
+              {item.anchor}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copyright">
+      © {new Date().getFullYear()} spaziovet.net. Todos los derechos reservados.
+    </div>
+    <div class="disclaimer">
+      Aviso: Las imágenes de los profesionales son obtenidas de Google y son
+      meramente ilustrativas.
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 3rem 0 0;
+    border-top: 3px solid var(--primary-color);
+  }
+
+  .footer-main {
+    max-width: 1324px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-column {
+    padding: 0 1rem;
+  }
+
+  .footer-title {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    position: relative;
+    font-weight: 600;
+    display: block;
+  }
+
+  .footer-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--primary-color);
+  }
+
+  .footer-link {
+    color: #cccccc;
+    text-decoration: none;
+    padding: 0.4rem 0;
+    display: block;
+    transition: all 0.3s ease;
+  }
+
+  .media-link {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .footer-link:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
+  }
+
+  .brand-info {
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: #a0a0a0;
+    max-width: 300px;
+  }
+
+  .footer-bottom {
+    background-color: #000000;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .copyright {
+    color: #888888;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .disclaimer {
+    color: #666666;
+    font-size: 0.8rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .footer-main {
+      gap: 4rem;
+      padding: 0 2rem 3rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.5rem 2rem;
+    }
+  }
+</style>

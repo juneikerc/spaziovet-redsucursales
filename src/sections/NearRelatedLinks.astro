@@ -1,0 +1,146 @@
+---
+import { OrganizationEnum, type PagesEnum, type State } from "@/types";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  relatedLinks: CollectionEntry<PagesEnum>[];
+  businessType: OrganizationEnum;
+  currentState: State;
+}
+
+const { relatedLinks, businessType, currentState } = Astro.props;
+
+const serviceNameRender = (name: OrganizationEnum) => {
+  switch (name) {
+    case OrganizationEnum.Locksmiths:
+      return "cerrajeros";
+    case OrganizationEnum.Plumbers:
+      return "plomeros";
+    case OrganizationEnum.Electricians:
+      return "electricistas";
+    default:
+      return null;
+  }
+};
+
+const serviceName = serviceNameRender(businessType);
+---
+
+<ul>
+  {
+    relatedLinks.map((item) => (
+      <li>
+        <a href={item.data.url}>
+          🔍 {serviceName} en {item.data.city}, {currentState.abbreviation}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<div class="fb-group-banner">
+  <a
+    href="https://www.facebook.com/groups/comunidadhispanausa"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <div class="fb-banner-content">
+      <svg
+        class="fb-logo"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+        ></path>
+      </svg>
+      <div class="fb-banner-text">
+        <strong>Únete a nuestra comunidad</strong>
+        <span>Comunidad Guía Hispana USA</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  ul li {
+    list-style: none;
+    margin-left: 0;
+    margin: 0;
+  }
+
+  ul li a {
+    box-shadow: 0 0 1px 0 var(--dark-text);
+    display: block;
+    padding: 0.8rem;
+    border-radius: 6px;
+    color: var(--dark-text);
+    border-bottom: 2px solid silver;
+    border-image: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--primary-color),
+        transparent 80%
+      )
+      30;
+  }
+
+  .fb-group-banner {
+    margin-top: 1.5rem;
+    background: linear-gradient(135deg, #1877f2 0%, #146cdf 100%);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.25);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .fb-group-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+  }
+
+  .fb-group-banner a {
+    display: block;
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .fb-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .fb-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    fill: #ffffff;
+  }
+
+  .fb-banner-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .fb-banner-text strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .fb-banner-text span {
+    font-size: 0.85rem;
+    opacity: 0.95;
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import RelatedPlaceLink from "@/components/RelatedPlaceLink.astro";
+import type { PagesEnum } from "@/types";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  placesPages: CollectionEntry<PagesEnum>[];
+  city: string;
+}
+
+const { city, placesPages } = Astro.props;
+---
+
+<section>
+  <strong>Otros servicios en {city}:</strong>
+  <div>
+    {placesPages.map((page) => <RelatedPlaceLink page={page} />)}
+  </div>
+</section>
+
+<style>
+  section {
+    max-width: 824px;
+    margin: 4rem auto 2rem auto;
+    padding: 0 0.5rem;
+  }
+
+  div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+</style>

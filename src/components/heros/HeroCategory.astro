@@ -1,0 +1,153 @@
+---
+import { PagesEnum } from "@/types";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { Search } from "@/components/Search";
+
+export interface Props {
+  heading: string;
+  intro: string;
+  categoryType: PagesEnum;
+  breadcrumb: { anchor: string; link: string }[];
+}
+const { heading, intro, categoryType, breadcrumb } = Astro.props;
+
+// Emojis for Electricians
+const electriciansEmojis = ["💡", "⚡", "🔌", "🧰"];
+// Emojis for Locksmiths
+const locksmithsEmojis = ["🔑", "🔒", "🗝️", "🚪"];
+// Emojis for Plumbers
+const plumbersEmojis = ["🔧", "🚰", "🛁", "🪠"];
+
+// Default Emojis
+const defaultEmojis = ["⭐", "✨", "🎉", "🚀"];
+
+function getIcons(type: PagesEnum): string[] {
+  if (type === PagesEnum.Electricians) return electriciansEmojis;
+  if (type === PagesEnum.Locksmiths) return locksmithsEmojis;
+  if (type === PagesEnum.Plumbers) return plumbersEmojis;
+
+  return defaultEmojis;
+}
+
+const icons = getIcons(categoryType);
+---
+
+<section class="hero-category">
+  <div class="hero-header">
+    <h1>{heading}</h1>
+    <p class="hero-intro">{intro}</p>
+    <div class="hero-search">
+      <Search category={categoryType} />
+    </div>
+    <Breadcrumbs
+      style="display: flex; justify-content: center; margin-top: 1rem;"
+      items={breadcrumb}
+    />
+    <div class="hero-icons">
+      {
+        icons.map((icon, idx) => (
+          <span class={`hero-icon hero-icon-${idx}`} aria-hidden="true">
+            {icon}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-category {
+    width: 100%;
+    padding: 2.8rem 0 2.2rem 0;
+    background: linear-gradient(120deg, #f0fdfa 0%, var(--primary-color) 100%);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.9rem;
+  }
+
+  .hero-header {
+    max-width: 1224px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-intro {
+    color: #334155;
+    font-size: 1.02rem;
+    margin-bottom: 1.25rem;
+    max-width: 860px;
+    margin: 1rem auto;
+  }
+
+  .hero-search {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+
+  .hero-icons {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-icon {
+    position: absolute;
+    opacity: 0.19;
+    animation: floatIcon 7s ease-in-out infinite alternate;
+  }
+  .hero-icon-0 {
+    left: 8%;
+    top: 8%;
+    animation-delay: 0s;
+  }
+  .hero-icon-1 {
+    right: 12%;
+    top: 13%;
+    animation-delay: 1.1s;
+  }
+  .hero-icon-2 {
+    left: 16%;
+    bottom: 14%;
+    animation-delay: 2.2s;
+  }
+  .hero-icon-3 {
+    right: 10%;
+    bottom: 11%;
+    animation-delay: 3.1s;
+  }
+  @keyframes floatIcon {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-18px) scale(1.07);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-header h1 {
+      font-size: 1.5rem;
+    }
+    .hero-category {
+      padding: 1.5rem 0 1.2rem 0;
+    }
+    .hero-intro {
+      font-size: 1rem;
+    }
+  }
+</style>

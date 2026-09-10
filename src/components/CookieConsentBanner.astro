@@ -1,0 +1,89 @@
+<div id="cookieConsentBanner" class="cookie-consent-banner">
+  <p>
+    Utilizamos cookies para mejorar tu experiencia de navegación y analizar el
+    tráfico del sitio. Al hacer clic en "Aceptar", aceptas nuestro uso de
+    cookies. Lee nuestra <a href="/legal/politica-de-cookies/"
+      >Política de Cookies</a
+    >
+    para obtener más información.
+  </p>
+  <button id="acceptCookieConsent">Aceptar</button>
+</div>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const banner = document.getElementById("cookieConsentBanner");
+    const acceptButton = document.getElementById("acceptCookieConsent");
+
+    // Check if consent has already been given
+    if (localStorage.getItem("cookie_consent_accepted") === "true") {
+      if (banner) banner.style.display = "none";
+      return;
+    } else {
+      if (banner) banner.style.display = "flex";
+    }
+
+    if (acceptButton) {
+      acceptButton.addEventListener("click", () => {
+        localStorage.setItem("cookie_consent_accepted", "true");
+        if (banner) banner.style.display = "none";
+      });
+    }
+  });
+</script>
+
+<style>
+  .cookie-consent-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #f3f1f1;
+    color: var(--dark-text);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10000; /* Ensure it's on top */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+    gap: 15px; /* Add some gap between text and button */
+  }
+
+  .cookie-consent-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    flex-grow: 1; /* Allow text to take available space */
+  }
+
+  .cookie-consent-banner a {
+    color: var(
+      --tertiary-color,
+      #93c2fc
+    ); /* Use your theme color or a default */
+    text-decoration: underline;
+  }
+
+  .cookie-consent-banner button {
+    background-color: var(
+      --primary-cta-background,
+      #056ff3
+    ); /* Use your theme color */
+    color: var(--white-text, #fff);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap; /* Prevent button text from wrapping */
+  }
+
+  .cookie-consent-banner button:hover {
+    opacity: 0.9;
+  }
+
+  /* Hide initially if JS is disabled or until JS runs to check localStorage */
+  /* This will be overridden by JS if consent is not given */
+  #cookieConsentBanner {
+    display: none;
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Email from "@/icons/Email.astro";
+import Phone from "@/icons/Phone.astro";
+import Web from "@/icons/Web.astro";
+import Facebook from "@/icons/Facebook.astro";
+import Instagram from "@/icons/Instagram.astro";
+import Map from "@/icons/Map.astro";
+import Whatsapp from "@/icons/Whatsapp.astro";
+import Review from "@/icons/Review.astro";
+import Youtube from "@/icons/Youtube.astro";
+import Tiktok from "@/icons/Tiktok.astro";
+import Linkedin from "@/icons/Linkedin.astro";
+import Xtwitter from "@/icons/Xtwitter.astro";
+
+interface Props {
+  type:
+    | "phone"
+    | "email"
+    | "web"
+    | "whatsapp"
+    | "facebook"
+    | "instagram"
+    | "map"
+    | "review"
+    | "youtube"
+    | "tiktok"
+    | "twitter"
+    | "linkedin";
+  anchor: string;
+  follow: boolean;
+  link: string;
+}
+
+const { type, link, follow, anchor } = Astro.props;
+const followAttr = {
+  ...(!follow && { rel: "nofollow" }),
+};
+
+// const formatWhatsappLink = (str: string) => {
+//   const link = str.includes("http")
+//     ? str
+//     : `https://api.whatsapp.com/send?phone=${str}&app_absent=0`;
+
+//   return link;
+// };
+
+// const hrefLink =
+//   type === "whatsapp"
+//     ? formatWhatsappLink(asLink(link) as string)
+//     : asLink(link);
+---
+
+<a href={link} {...followAttr}>
+  {
+    () => {
+      switch (type) {
+        case "phone":
+          return "📞";
+        case "web":
+          return "🌐";
+        case "facebook":
+          return <Facebook />;
+        case "instagram":
+          return <Instagram />;
+        case "map":
+          return <Map />;
+        case "review":
+          return <Review />;
+        case "whatsapp":
+          return "💬";
+        case "email":
+          return <Email />;
+        case "youtube":
+          return <Youtube />;
+        case "tiktok":
+          return <Tiktok />;
+        case "linkedin":
+          return <Linkedin />;
+        case "twitter":
+          return <Xtwitter />;
+        default:
+          return (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="icon icon-tabler icon-tabler-link"
+              width={25}
+              height={25}
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="#2c3e50"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M9 15l6 -6" />
+              <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+              <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
+            </svg>
+          );
+      }
+    }
+  }
+  {anchor}
+</a>
+
+<style>
+  a {
+    display: flex;
+    gap: 0.2rem;
+    background-color: var(--secondary-background-color);
+    padding: 0.6rem;
+    border-radius: 8px;
+    box-shadow: 0 0 4px 0 var(--tertiary-color);
+    color: var(--dark-text);
+    font-weight: 700;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--base-font-size);
+    font-size: 0.89rem;
+  }
+</style>

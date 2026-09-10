@@ -1,0 +1,499 @@
+---
+export interface Props {
+  category: "cerrajeros" | "electricistas" | "plomeros" | "mudanzas";
+}
+
+const { category } = Astro.props;
+
+// Configuración de calculadoras por categoría
+const calculatorConfig = {
+  cerrajeros: {
+    title: "🔑 Calculadora de Cerrajería",
+    description: "Calcula costos de reparaciones y cambios de cerraduras",
+    link: "/herramientas/calculadora-cerrajeria/",
+    icon: "🔑",
+    color: "from-blue-500 to-purple-600",
+    benefits: [
+      "Estimación precisa de costos",
+      "Comparación de servicios",
+      "Consejos de seguridad",
+    ],
+  },
+  electricistas: {
+    title: "⚡ Calculadora de Consumo Eléctrico",
+    description: "Analiza tu consumo y ahorra en tu factura eléctrica",
+    link: "/herramientas/calculadora-electricidad/",
+    icon: "⚡",
+    color: "from-yellow-400 to-orange-500",
+    benefits: [
+      "Análisis de consumo diario/mensual",
+      "Consejos de ahorro energético",
+      "Comparación con promedios",
+    ],
+  },
+  plomeros: {
+    title: "🔧 Calculadora de Plomería",
+    description: "Estima costos de reparaciones e instalaciones",
+    link: "/herramientas/calculadora-plomeria/",
+    icon: "🔧",
+    color: "from-blue-600 to-cyan-500",
+    benefits: [
+      "Precios por tipo de servicio",
+      "Factores de complejidad",
+      "Consejos de mantenimiento",
+    ],
+  },
+  mudanzas: {
+    title: "📦 Calculadora de Volumen de Mudanza",
+    description: "Calcula el espacio necesario para tu mudanza",
+    link: "/herramientas/calculadora-mudanzas/",
+    icon: "📦",
+    color: "from-green-500 to-teal-600",
+    benefits: [
+      "Cálculo preciso de volumen",
+      "Estimación de costos",
+      "Recomendaciones de camiones",
+    ],
+  },
+};
+
+const config = calculatorConfig[category];
+---
+
+<div class="categoryCalculatorLink compact max-width-824">
+  <div class="calculatorCard">
+    <div class="calculatorHeader">
+      <div class="iconWrapper">
+        <span class="icon">{config.icon}</span>
+      </div>
+      <h3>{config.title}</h3>
+      <p>{config.description}</p>
+    </div>
+
+    <div class="calculatorContent">
+      <div class="benefitsList">
+        <h4>✨ Lo que incluye:</h4>
+        <ul>
+          {config.benefits.map((benefit) => <li>{benefit}</li>)}
+        </ul>
+      </div>
+
+      <div class="featuresGrid">
+        <div class="featureItem">
+          <span class="featureIcon">💰</span>
+          <span>Estimaciones precisas</span>
+        </div>
+        <div class="featureItem">
+          <span class="featureIcon">⚡</span>
+          <span>Cálculos instantáneos</span>
+        </div>
+        <div class="featureItem">
+          <span class="featureIcon">📱</span>
+          <span>100% gratuito</span>
+        </div>
+        <div class="featureItem">
+          <span class="featureIcon">🎯</span>
+          <span>Resultados detallados</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calculatorFooter">
+      <a href={config.link} class="calculatorBtn">
+        <span>Usar Calculadora</span>
+        <span class="arrow">→</span>
+      </a>
+      <p class="disclaimer">
+        Herramienta gratuita para estimar costos aproximados
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Category Calculator Link Styles */
+  .categoryCalculatorLink {
+    max-width: 1324px;
+    margin: 2rem auto;
+  }
+
+  .calculatorCard {
+    background: white;
+    border-radius: 16px;
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.1),
+      0 10px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+    border: 1px solid #e5e7eb;
+  }
+
+  .calculatorCard:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 8px 15px rgba(0, 0, 0, 0.15),
+      0 20px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .calculatorHeader {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .iconWrapper {
+    margin-bottom: 1rem;
+  }
+
+  .icon {
+    font-size: 3rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .calculatorHeader h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.2;
+  }
+
+  .calculatorHeader p {
+    color: #6b7280;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .calculatorContent {
+    padding: 0 2rem 1rem;
+  }
+
+  .benefitsList {
+    margin-bottom: 1.5rem;
+  }
+
+  .benefitsList h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .benefitsList ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .benefitsList li {
+    padding: 0.5rem 0;
+    color: #4b5563;
+    font-size: 0.9rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .benefitsList li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+  }
+
+  .featuresGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .featureItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .featureIcon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .featureItem span:last-child {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  .calculatorFooter {
+    padding: 1.5rem 2rem 2rem;
+    background: #f8fafc;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .calculatorBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
+  }
+
+  .calculatorBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+
+  .arrow {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  .calculatorBtn:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .disclaimer {
+    margin: 0;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .calculatorHeader {
+      padding: 1.5rem;
+    }
+
+    .icon {
+      font-size: 2.5rem;
+    }
+
+    .calculatorHeader h3 {
+      font-size: 1.3rem;
+    }
+
+    .calculatorContent {
+      padding: 0 1.5rem 1rem;
+    }
+
+    .featuresGrid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .featureItem {
+      padding: 0.75rem;
+    }
+
+    .calculatorFooter {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .calculatorBtn {
+      padding: 0.875rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .calculatorCard {
+      margin: 0 -0.5rem;
+      border-radius: 12px;
+    }
+
+    .calculatorHeader {
+      padding: 1.25rem;
+    }
+
+    .icon {
+      font-size: 2rem;
+    }
+
+    .calculatorHeader h3 {
+      font-size: 1.2rem;
+    }
+
+    .calculatorContent {
+      padding: 0 1.25rem 0.75rem;
+    }
+
+    .benefitsList ul {
+      gap: 0.25rem;
+    }
+
+    .benefitsList li {
+      font-size: 0.8rem;
+      padding-left: 1.25rem;
+    }
+
+    .featuresGrid {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .featureItem {
+      padding: 0.5rem;
+    }
+
+    .calculatorFooter {
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .calculatorBtn {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* Compact variant overrides using global color variables */
+  .categoryCalculatorLink.compact {
+    margin: 1rem auto;
+  }
+
+  .categoryCalculatorLink.compact .calculatorCard {
+    border: 1px solid var(--tertiary-color);
+    box-shadow: none;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .categoryCalculatorLink.compact .calculatorHeader {
+    padding: 1rem;
+  }
+
+  .categoryCalculatorLink.compact .icon {
+    font-size: 1.6rem;
+    animation: none;
+  }
+
+  .categoryCalculatorLink.compact .calculatorHeader h3 {
+    font-size: var(--h4-size);
+    margin-bottom: 0.25rem;
+    color: var(--dark-text);
+  }
+
+  .categoryCalculatorLink.compact .calculatorHeader p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--gray-text);
+  }
+
+  .categoryCalculatorLink.compact .calculatorContent {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .categoryCalculatorLink.compact .benefitsList {
+    margin-bottom: 0.75rem;
+  }
+
+  .categoryCalculatorLink.compact .benefitsList h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: var(--dark-text);
+  }
+
+  .categoryCalculatorLink.compact .benefitsList li {
+    font-size: 0.85rem;
+    margin: 0.15rem 0;
+    padding-left: 1.1rem;
+  }
+
+  .categoryCalculatorLink.compact .featuresGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .categoryCalculatorLink.compact .featureItem {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--secondary-cta-background);
+  }
+
+  .categoryCalculatorLink.compact .featureIcon {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .categoryCalculatorLink.compact .featureItem span:last-child {
+    font-size: 0.8rem;
+    color: var(--dark-text);
+  }
+
+  .categoryCalculatorLink.compact .calculatorFooter {
+    padding: 0.75rem 1rem 1rem;
+    background: transparent;
+    border-top: 1px solid var(--tertiary-color);
+  }
+
+  .categoryCalculatorLink.compact .calculatorBtn {
+    background: var(--primary-cta-background);
+    color: var(--white-text);
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    width: fit-content;
+    margin: 0 auto 0.5rem;
+    box-shadow: none;
+  }
+
+  .categoryCalculatorLink.compact .calculatorBtn:hover {
+    filter: brightness(0.95);
+    transform: none;
+    text-decoration: none;
+  }
+
+  .categoryCalculatorLink.compact .arrow {
+    font-size: 1rem;
+  }
+
+  .categoryCalculatorLink.compact .disclaimer {
+    font-size: 0.75rem;
+    color: var(--gray-text);
+  }
+</style>

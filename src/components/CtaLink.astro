@@ -1,0 +1,90 @@
+---
+interface Props {
+  link: string;
+  anchor: string;
+  icon?: string;
+}
+const { link, anchor, icon } = Astro.props;
+
+const ctaEmoji = (iconName: string) => {
+  switch (iconName) {
+    case "star":
+      return "⭐";
+    case "city":
+      return "🏙️";
+    case "phone":
+      return "📞";
+    case "whatsapp":
+      return "Whatsapp";
+    case "web":
+      return "🌐";
+    case "pricing":
+      return "💰";
+    default:
+      return null;
+  }
+};
+---
+
+<a class="cta-category-link" href={link} rel="nofollow">
+  {ctaEmoji(icon as string)}
+  {anchor}
+  {
+    icon && (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )
+  }
+</a>
+
+<style>
+  .cta-category-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6em;
+    background: linear-gradient(
+      90deg,
+      var(--primary-color) 60%,
+      var(--tertiary-color) 100%
+    );
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.18rem;
+    padding: 0.85em 1.7em;
+    border-radius: 0.9em;
+    box-shadow: 0 2px 18px rgba(37, 99, 235, 0.13);
+    text-decoration: none;
+    margin: 1rem auto 1rem auto;
+    transition:
+      background 0.18s,
+      transform 0.12s;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+  .cta-category-link:hover {
+    background: linear-gradient(
+      90deg,
+      var(--primary-color) 60%,
+      var(--tertiary-color) 100%
+    );
+    transform: translateY(-2px) scale(1.035);
+    box-shadow: 0 4px 24px rgba(37, 99, 235, 0.19);
+    color: #fff;
+  }
+  .cta-category-link svg {
+    vertical-align: middle;
+    margin-left: 0.2em;
+  }
+</style>

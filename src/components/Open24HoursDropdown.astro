@@ -1,0 +1,336 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { OrganizationEnum } from "@/types";
+import { normalizeCompanyId } from "@/helpers/normalize-company-id";
+
+interface Props {
+  companies: CollectionEntry<OrganizationEnum>[];
+  type: OrganizationEnum;
+}
+
+const { companies, type } = Astro.props;
+
+const buttonText = (serviceType: OrganizationEnum) => {
+  switch (serviceType) {
+    case OrganizationEnum.Plumbers:
+      return "Plomeros 24 horas";
+    case OrganizationEnum.Locksmiths:
+      return "Cerrajerias 24 horas";
+    case OrganizationEnum.Electricians:
+      return "Electricista 24 horas";
+
+    default:
+      return "";
+  }
+};
+
+const emoji = (serviceType: OrganizationEnum) => {
+  switch (serviceType) {
+    case OrganizationEnum.Plumbers:
+      return "🚰";
+    case OrganizationEnum.Locksmiths:
+      return "🔑";
+    case OrganizationEnum.Electricians:
+      return "💡";
+
+    default:
+      return "";
+  }
+};
+
+// href={`/place-info/#${encodeURIComponent(item.collection)}_${item.data.id}`}
+---
+
+<div class="service-dropdown">
+  <button
+    class="dropdown-toggle"
+    aria-expanded="false"
+    aria-controls="dropdown-content"
+  >
+    <div class="toggle-content">
+      <span class="icon-container">
+        <span class="clock-icon"></span>
+      </span>
+      <h2 class="button-text">{buttonText(type)} {emoji(type)}</h2>
+      <span class="arrow-icon"></span>
+    </div>
+  </button>
+
+  <div id="dropdown-content" class="dropdown-content">
+    <div class="content-wrapper">
+      <ul>
+        {
+          companies.map((item) => (
+            <li>
+              <a href={`#${normalizeCompanyId(item.data.name)}`}>
+                <span class="link-icon">{emoji(type)}</span>
+                <span class="link-text">{item.data.name}</span>
+                <span class="external-link-icon">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Initialize all dropdown toggles
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggles = document.querySelectorAll(".dropdown-toggle");
+
+    toggles.forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", !expanded ? "true" : "false");
+      });
+    });
+  });
+</script>
+
+<style>
+  .service-dropdown {
+    --primary-color: #dd4b72;
+    --hover-color: #d81548;
+    --text-color: var(--dark-text-2);
+    --bg-color: var(--secondary-background-color);
+    --shadow-color: rgba(244, 26, 84, 0.159);
+    max-width: 824px;
+    margin: 1rem auto 1rem;
+    position: relative;
+    padding: 0 1rem;
+  }
+
+  .dropdown-toggle {
+    width: 100%;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #f8f8f8 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 4px 15px var(--shadow-color),
+      0 0 0 2px rgba(244, 26, 84, 0.1);
+  }
+
+  .dropdown-toggle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  .dropdown-toggle:hover::before {
+    transform: translateX(100%);
+  }
+
+  .toggle-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-right: 12px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .clock-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clock-icon::before,
+  .clock-icon::after {
+    content: "";
+    position: absolute;
+    background-color: var(--primary-color);
+  }
+
+  .clock-icon::before {
+    /* Hour hand */
+    width: 2px;
+    height: 6px;
+    top: 5px;
+  }
+
+  .clock-icon::after {
+    /* Minute hand */
+    width: 2px;
+    height: 8px;
+    transform: rotate(90deg);
+    top: 6px;
+    left: 13px;
+  }
+
+  .button-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .arrow-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .arrow-icon::before,
+  .arrow-icon::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 2px;
+    background-color: var(--primary-color);
+    top: 10px;
+  }
+
+  .arrow-icon::before {
+    left: 0;
+    transform: rotate(45deg);
+  }
+
+  .arrow-icon::after {
+    right: 0;
+    transform: rotate(-45deg);
+  }
+
+  .dropdown-toggle[aria-expanded="true"] .arrow-icon {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-content {
+    max-height: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.5s cubic-bezier(0, 1, 0, 1),
+      opacity 0.3s ease,
+      transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(-10px);
+    border-radius: 0 0 12px 12px;
+    background: linear-gradient(
+      180deg,
+      var(--bg-color) 0%,
+      rgba(248, 248, 248, 0.95) 100%
+    );
+    margin-top: 5px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+    overflow-y: auto;
+  }
+
+  .dropdown-toggle[aria-expanded="true"] + .dropdown-content {
+    max-height: 600px;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      max-height 0.5s ease-in-out,
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .content-wrapper {
+    padding: 1rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+
+  li a:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    color: var(--primary-color);
+  }
+
+  .link-icon {
+    margin-right: 10px;
+    font-size: 1.2rem;
+  }
+
+  .link-text {
+    flex-grow: 1;
+  }
+
+  .external-link-icon {
+    opacity: 0;
+    transform: translateX(-5px);
+    transition: all 0.2s ease;
+    font-size: 1.2rem;
+  }
+
+  li a:hover .external-link-icon {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (max-width: 768px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+
+    .button-text {
+      font-size: 1rem;
+    }
+  }
+</style>

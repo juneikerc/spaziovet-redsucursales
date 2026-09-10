@@ -1,0 +1,25 @@
+---
+const groupSitemaps = [
+  {
+    sitemapName: "electricians-sitemap",
+  },
+  {
+    sitemapName: "locksmiths-sitemap",
+  },
+  {
+    sitemapName: "plumbers-sitemap",
+  },
+];
+---
+
+{
+  groupSitemaps.map((group) => {
+    return (
+      <link
+        rel="sitemap"
+        type="application/xml"
+        href={`/sitemaps/${group.sitemapName}.xml`}
+      />
+    );
+  })
+}

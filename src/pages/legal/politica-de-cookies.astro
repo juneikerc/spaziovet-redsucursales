@@ -1,0 +1,75 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { websiteData } from "@/website/config";
+---
+
+<Layout
+  title="Política de Cookies"
+  description="Conoce cómo utilizamos cookies para mejorar tu experiencia en spaziovet.net."
+  noIndex={true}
+>
+  <main class="container legal-page">
+    <h1>Política de Cookies</h1>
+    <p><strong>Última actualización:</strong> 1 de agosto de 2025</p>
+
+    <p>Este sitio web, <strong>spaziovet.net</strong> (en adelante, el "Sitio Web"), utiliza cookies y tecnologías similares para mejorar la experiencia del usuario, analizar el tráfico y personalizar la publicidad. Al utilizar nuestro Sitio Web, aceptas el uso de cookies de acuerdo con esta política.</p>
+
+    <h2>1. ¿Qué son las Cookies?</h2>
+    <p>Una cookie es un pequeño archivo de texto que un sitio web almacena en tu ordenador o dispositivo móvil cuando lo visitas. Las cookies permiten que el sitio web recuerde tus acciones y preferencias (como el idioma o el tamaño de la fuente) durante un período de tiempo, para que no tengas que volver a configurarlas cada vez que regresas al sitio o navegas de una página a otra.</p>
+    <p>Las cookies pueden ser de "sesión" (se eliminan al cerrar el navegador) o "persistentes" (permanecen en tu dispositivo durante un tiempo determinado).</p>
+
+    <h2>2. ¿Qué Tipos de Cookies Utilizamos?</h2>
+    <p>En nuestro Sitio Web, utilizamos los siguientes tipos de cookies:</p>
+    <ul>
+        <li><strong>Cookies Técnicas (Necesarias):</strong> Son esenciales para el funcionamiento del Sitio Web. Permiten la navegación y el uso de sus funciones básicas. Sin estas cookies, el sitio no podría funcionar correctamente.</li>
+        <li><strong>Cookies de Análisis o Rendimiento:</strong> Nos permiten reconocer y contar el número de visitantes, así como ver cómo se mueven por el Sitio Web. Esto nos ayuda a mejorar el funcionamiento del sitio, por ejemplo, asegurando que los usuarios encuentren lo que buscan fácilmente. Utilizamos servicios como Google Analytics para este fin.</li>
+        <li><strong>Cookies de Publicidad y Marketing:</strong> Se utilizan para mostrar anuncios relevantes para ti y tus intereses. Estas cookies registran tu visita al Sitio Web, las páginas que has visitado y los enlaces que has seguido. Utilizamos esta información para hacer que la publicidad que se muestra sea más pertinente. Para ello, utilizamos servicios de terceros como <strong>Google AdSense</strong>.</li>
+    </ul>
+
+    <h2>3. Cookies de Terceros</h2>
+    <p>Además de nuestras propias cookies, también utilizamos cookies de terceros para diversos fines. Estos terceros pueden establecer sus propias cookies en tu dispositivo.</p>
+    <ul>
+        <li>
+            <strong>Google Analytics:</strong> Utilizamos Google Analytics para recopilar información anónima sobre el uso de nuestro Sitio Web. Para obtener más información sobre cómo Google utiliza los datos, puedes consultar su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad</a>.
+        </li>
+        <li>
+            <strong>Google AdSense:</strong> Utilizamos Google AdSense para mostrar publicidad en nuestro Sitio Web. Google utiliza cookies para personalizar los anuncios que ves. Esto incluye el uso de la cookie DoubleClick (DART), que permite a Google y a sus socios mostrar anuncios basados en tus visitas a este y otros sitios en Internet. Puedes optar por no utilizar la cookie DART para la publicidad basada en intereses visitando la <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">configuración de anuncios de Google</a>.
+        </li>
+    </ul>
+
+    <h2>4. ¿Cómo Puedes Gestionar las Cookies?</h2>
+    <p>Puedes controlar y/o eliminar las cookies como desees. La mayoría de los navegadores te permiten gestionar tus preferencias de cookies a través de su configuración. Puedes eliminar todas las cookies que ya están en tu ordenador y configurar la mayoría de los navegadores para evitar que se instalen.</p>
+    <p>Ten en cuenta que si bloqueas o eliminas las cookies, es posible que algunas funciones de este Sitio Web no funcionen correctamente.</p>
+    <p>A continuación, te proporcionamos enlaces a las páginas de ayuda de los principales navegadores para gestionar las cookies:</p>
+    <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">Mozilla Firefox</a></li>
+        <li><a href="https://support.microsoft.com/es-es/windows/eliminar-y-administrar-cookies-168dab11-0753-043d-7c16-ede5947fc64d" target="_blank" rel="noopener noreferrer">Microsoft Edge</a></li>
+        <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari (macOS)</a></li>
+    </ul>
+
+    <h2>5. Cambios en la Política de Cookies</h2>
+    <p>Nos reservamos el derecho de modificar esta Política de Cookies en cualquier momento. Cualquier cambio será publicado en esta página con una fecha de actualización revisada. Te recomendamos que consultes esta página periódicamente para estar informado.</p>
+
+    <h2>6. Contacto</h2>
+    <p>Si tienes alguna pregunta sobre nuestra Política de Cookies, no dudes en <a href="/contacto">contactarnos</a>.</p>
+  </main>
+</Layout>
+<style is:inline>
+  /* Using is:inline to ensure styles apply if not in global scope */
+  .container.legal-page {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+  }
+  .legal-page h1,
+  .legal-page h2 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  .legal-page p,
+  .legal-page li {
+    margin-bottom: 1em;
+    line-height: 1.6;
+  }
+</style>

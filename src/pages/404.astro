@@ -1,0 +1,381 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout
+  title="404 - Página no encontrada | Spaziovet.net"
+  description="La página que buscas no existe. Encuentra servicios de cerrajería, electricidad, plomería y mudanzas en nuestro directorio."
+>
+  <!-- Hero Section -->
+  <section class="error-hero">
+    <div class="error-content">
+      <div class="error-visual">
+        <h1 class="error-code">404</h1>
+        <div class="error-decoration">
+          <div class="circle"></div>
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+      </div>
+
+      <div class="error-message">
+        <h2>¡Oops! Página no encontrada</h2>
+        <p>
+          Parece que la página que buscas se ha mudado, ha sido eliminada o
+          nunca existió. No te preocupes, puedes encontrar lo que necesitas en
+          nuestro sitio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Navigation -->
+  <section class="quick-nav max-width-1324">
+    <h3>¿Qué estás buscando?</h3>
+    <div class="nav-grid">
+      <a href="/cerrajeros/" class="nav-card">
+        <span class="nav-icon">🔑</span>
+        <h4>Servicios de Cerrajería</h4>
+        <p>Encuentra cerrajeros profesionales en tu área</p>
+      </a>
+
+      <a href="/electricistas/" class="nav-card">
+        <span class="nav-icon">⚡</span>
+        <h4>Servicios Eléctricos</h4>
+        <p>Electricistas certificados para tus instalaciones</p>
+      </a>
+
+      <a href="/plomeros/" class="nav-card">
+        <span class="nav-icon">🔧</span>
+        <h4>Servicios de Plomería</h4>
+        <p>Plomeros expertos para reparaciones y mantenimiento</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Help Section -->
+  <section class="help-section max-width-824">
+    <div class="help-content">
+      <h3>¿Necesitas Ayuda?</h3>
+      <p>
+        Si crees que esto es un error o no encuentras lo que buscas, puedes
+        contactarnos o regresar al inicio.
+      </p>
+
+      <div class="help-actions">
+        <a href="/" class="btn-primary">
+          <span>🏠 Ir al Inicio</span>
+        </a>
+        <a href="/contacto/" class="btn-secondary">
+          <span>📞 Contactar</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .error-hero {
+      background: linear-gradient(
+        135deg,
+        var(--primary-background-color) 0%,
+        var(--secondary-background-color) 100%
+      );
+      padding: 4rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f38257' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.3;
+    }
+
+    .error-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .error-visual {
+      margin-bottom: 2rem;
+    }
+
+    .error-code {
+      font-size: clamp(8rem, 20vw, 15rem);
+      font-weight: 900;
+      color: var(--primary-color);
+      margin: 0;
+      line-height: 0.8;
+      text-shadow: 0 4px 8px rgba(243, 130, 87, 0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .error-decoration {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    .circle:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .circle:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .error-message {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .error-message h2 {
+      font-size: var(--h2-size);
+      color: var(--dark-text);
+      margin-bottom: 1rem;
+    }
+
+    .error-message p {
+      font-size: var(--p-font-size);
+      color: var(--gray-text);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Quick Navigation */
+    .quick-nav {
+      padding: 3rem 1rem;
+      margin: 2rem auto;
+    }
+
+    .quick-nav h3 {
+      font-size: var(--h3-size);
+      color: var(--dark-text);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .nav-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid var(--tertiary-color);
+    }
+
+    .nav-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: var(--primary-color);
+    }
+
+    .nav-icon {
+      font-size: 2rem;
+      display: block;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .nav-card h4 {
+      font-size: var(--h4-size);
+      color: var(--dark-text);
+      margin: 0 0 0.5rem 0;
+      text-align: center;
+    }
+
+    .nav-card p {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      margin: 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Help Section */
+    .help-section {
+      padding: 3rem 1rem;
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .help-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--tertiary-color);
+    }
+
+    .help-content h3 {
+      font-size: var(--h3-size);
+      color: var(--dark-text);
+      margin-bottom: 1rem;
+    }
+
+    .help-content p {
+      font-size: var(--p-font-size);
+      color: var(--gray-text);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .help-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-cta-background);
+      color: var(--white-text);
+      box-shadow: 0 2px 8px rgba(5, 111, 243, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(5, 111, 243, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-cta-background);
+      color: var(--dark-text);
+      border: 1px solid var(--tertiary-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--tertiary-color);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .error-hero {
+        padding: 2rem 1rem;
+      }
+
+      .error-code {
+        font-size: clamp(6rem, 25vw, 12rem);
+      }
+
+      .nav-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .nav-card {
+        padding: 1.25rem;
+      }
+
+      .help-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .error-code {
+        font-size: clamp(5rem, 30vw, 10rem);
+      }
+
+      .error-decoration {
+        gap: 0.5rem;
+      }
+
+      .circle {
+        width: 8px;
+        height: 8px;
+      }
+
+      .quick-nav {
+        padding: 2rem 1rem;
+      }
+
+      .help-section {
+        padding: 2rem 1rem;
+      }
+
+      .help-content {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      .nav-card {
+        background: var(--dark-background);
+        border-color: var(--gray-text);
+      }
+
+      .help-content {
+        background: var(--dark-background);
+        border-color: var(--gray-text);
+      }
+    }
+  </style>
+</Layout>

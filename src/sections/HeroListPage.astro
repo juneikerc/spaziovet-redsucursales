@@ -1,0 +1,407 @@
+---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { marked } from "marked";
+import { PagesEnum } from "@/types";
+
+interface Props {
+  heading: string;
+  intro: string;
+  stateImage: string;
+  imageName: string;
+  pageType?: PagesEnum;
+  breadcrumbData?: {
+    link: string;
+    anchor: string;
+  }[];
+}
+
+const { heading, intro, stateImage, imageName, pageType, breadcrumbData } =
+  Astro.props;
+
+// Define emojis for each category
+const categoryEmojis = {
+  [PagesEnum.Electricians]: ["💡", "⚡", "🔌", "🛠️", "🔋"],
+  [PagesEnum.Locksmiths]: ["🔑", "🔒", "🗝️", "🚪", "🛡️"],
+  [PagesEnum.Plumbers]: ["🔧", "🚰", "🛁", "🚿", "🪠"],
+};
+
+// Get emojis for the current page type or use default
+const emojis = pageType ? categoryEmojis[pageType] : [];
+---
+
+<section class="hero-wrapper">
+  {
+    pageType &&
+      emojis.map((emoji, index) => (
+        <div class={`floating-emoji emoji-${index + 1}`} aria-hidden="true">
+          {emoji}
+        </div>
+      ))
+  }
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="text-container">
+        <h1 class="title">{heading}</h1>
+        <div class="intro" set:html={marked(intro)} />
+        {
+          breadcrumbData && (
+            <div class="breadcrumb-wrapper">
+              <Breadcrumbs items={breadcrumbData} whiteText />
+            </div>
+          )
+        }
+      </div>
+
+      <div class="image-container">
+        <div class="image-frame">
+          <img
+            id="mainImage"
+            src={imageName}
+            width={300}
+            height={300}
+            alt={`Imagen destacada: ${heading}`}
+          />
+          <div class="state-badge">
+            <img
+              src={stateImage}
+              width={64}
+              height={64}
+              alt="Bandera del estado"
+            />
+          </div>
+        </div>
+        <div class="decoration-dots"></div>
+        <div class="decoration-circle"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const mainImage = document.getElementById("mainImage");
+  mainImage.addEventListener("click", () => {
+    window.scroll({
+      top: 480,
+      behavior: "smooth",
+    });
+  });
+</script>
+
+<style>
+  .hero-wrapper {
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, var(--primary-color), #d46464);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  /* Floating emoji styles */
+  .floating-emoji {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    z-index: 2;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    animation-duration: 6s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+
+  .hero-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(255,255,255,0.05)' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.8;
+  }
+
+  .hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .text-container {
+    color: white;
+    max-width: 600px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(90deg, #ffffff, #e0e7ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+  }
+
+  .intro {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    color: #333;
+    transform: perspective(1000px) rotateX(2deg);
+    position: relative;
+    z-index: 5;
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .breadcrumb-wrapper {
+    margin-top: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    display: inline-block;
+  }
+
+  .image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .image-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    transform: perspective(800px) rotateY(-5deg);
+    transition: transform 0.5s ease;
+  }
+
+  .image-frame:hover {
+    transform: perspective(800px) rotateY(0deg);
+  }
+
+  .image-frame img {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .image-frame img:hover {
+    transform: scale(1.05);
+  }
+
+  .state-badge {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
+  }
+
+  .state-badge:hover {
+    transform: rotate(0) scale(1.1);
+  }
+
+  .decoration-dots {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: -30px;
+    left: -50px;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.15) 2px,
+      transparent 2px
+    );
+    background-size: 15px 15px;
+    z-index: -1;
+  }
+
+  .decoration-circle {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    bottom: -50px;
+    right: -50px;
+    z-index: -1;
+  }
+
+  @media (min-width: 768px) {
+    .hero-wrapper {
+      padding: 5rem 2rem;
+    }
+
+    .hero-content {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .title {
+      font-size: 1.8rem;
+    }
+
+    .text-container {
+      flex: 1;
+      padding-right: 2rem;
+    }
+
+    .image-container {
+      flex: 0.8;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-wrapper {
+      padding: 6rem 2rem;
+    }
+
+    .title {
+      font-size: 2.8rem;
+    }
+
+    .floating-emoji {
+      font-size: 3rem;
+    }
+  }
+
+  /* Individual emoji animations */
+  .emoji-1 {
+    top: 15%;
+    left: 10%;
+    animation-name: float-1;
+  }
+
+  .emoji-2 {
+    top: 25%;
+    right: 15%;
+    animation-name: float-2;
+    animation-delay: 0.5s;
+  }
+
+  .emoji-3 {
+    bottom: 20%;
+    left: 20%;
+    animation-name: float-3;
+    animation-delay: 1s;
+  }
+
+  .emoji-4 {
+    top: 60%;
+    right: 10%;
+    animation-name: float-4;
+    animation-delay: 1.5s;
+  }
+
+  .emoji-5 {
+    bottom: 30%;
+    right: 25%;
+    animation-name: float-5;
+    animation-delay: 2s;
+  }
+
+  /* Floating animations */
+  @keyframes float-1 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(15px, 15px) rotate(5deg);
+    }
+    50% {
+      transform: translate(0, 25px) rotate(0deg);
+    }
+    75% {
+      transform: translate(-15px, 10px) rotate(-5deg);
+    }
+  }
+
+  @keyframes float-2 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-15px, 10px) rotate(-5deg);
+    }
+    50% {
+      transform: translate(0, 20px) rotate(0deg);
+    }
+    75% {
+      transform: translate(15px, 5px) rotate(5deg);
+    }
+  }
+
+  @keyframes float-3 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(10px, -15px) rotate(3deg);
+    }
+    50% {
+      transform: translate(20px, 0) rotate(0deg);
+    }
+    75% {
+      transform: translate(5px, 15px) rotate(-3deg);
+    }
+  }
+
+  @keyframes float-4 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(-10px, -10px) rotate(-3deg);
+    }
+    50% {
+      transform: translate(-15px, 5px) rotate(0deg);
+    }
+    75% {
+      transform: translate(-5px, -15px) rotate(3deg);
+    }
+  }
+
+  @keyframes float-5 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(15px, -5px) rotate(5deg);
+    }
+    50% {
+      transform: translate(5px, -15px) rotate(0deg);
+    }
+    75% {
+      transform: translate(-10px, -10px) rotate(-5deg);
+    }
+  }
+</style>

@@ -1,0 +1,423 @@
+---
+import AdDownH2 from "@/components/ads/AdDownH2.astro";
+import type { PagesEnum } from "@/types";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  heading: string;
+  content: string;
+  businessName: string;
+  businessNameVariant: string;
+  statesData: {
+    name: string;
+    abbreviation: string;
+    image: string;
+  }[];
+  pages: CollectionEntry<PagesEnum>[];
+}
+
+const {
+  heading,
+  content,
+  businessName,
+  businessNameVariant,
+  statesData,
+  pages,
+} = Astro.props;
+
+const selectedState = statesData[0].abbreviation;
+---
+
+<section class="max-width-1324 cluster-navigation">
+  <h2>{heading}</h2>
+  <AdDownH2 />
+  <p>{content}</p>
+  <div id="by-state" class="dashboard">
+    <aside class="state-list">
+      <div class="state-list-container">
+        {
+          statesData.map((state) => (
+            <a
+              href={`#${state.abbreviation}`}
+              class:list={[
+                "state-item",
+                { active: selectedState === state.abbreviation },
+              ]}
+              data-state={state.abbreviation}
+            >
+              <img
+                src={`/states-flags/${state.image}.webp`}
+                width={32}
+                height={32}
+                alt={`Bandera del estado ${state.name}`}
+                loading="lazy"
+              />
+              <span>{state.name}</span>
+            </a>
+          ))
+        }
+      </div>
+    </aside>
+    <div class="cities-content">
+      {
+        statesData.map((state) => {
+          function shuffle(array: any[]) {
+            for (let i = array.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+          }
+
+          let citiesInStatePages = pages
+            .map((page) => {
+              if (page.data.city === "Kansas City") {
+                return {
+                  state: page.data.state,
+                  city: page.data.city,
+                  url: `${page.data.url?.split("/")[1]}/kansas-city/`,
+                  collection: page.collection,
+                };
+              }
+
+              return {
+                state: page.data.state,
+                city: page.data.city,
+                url: page.data.url,
+                collection: page.collection,
+              };
+            })
+            .filter(
+              (page) =>
+                page.state?.toLowerCase() === state.name.toLowerCase() ||
+                page.state?.toLowerCase() === state.abbreviation.toLowerCase(),
+            );
+          // Shuffle and limit to 8
+          citiesInStatePages = shuffle(citiesInStatePages).slice(0, 8);
+
+          return (
+            <div
+              class:list={[
+                "state-cities",
+                { active: selectedState === state.abbreviation },
+              ]}
+              id={`state-${state.abbreviation}`}
+            >
+              <h3>
+                {businessName} en {state.name}
+              </h3>
+              <div class="clusterd-card-content">
+                {citiesInStatePages.length > 0 ? (
+                  <ul>
+                    {citiesInStatePages.map((page) => (
+                      <li>
+                        <a href={page.url}>
+                          {businessNameVariant} cerca de mí en {page.city},{" "}
+                          {state.abbreviation}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="no-cities-message">
+                    No hay ciudades disponibles para {state.name} en este
+                    momento.
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cluster-navigation {
+    margin: 2rem auto;
+  }
+
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    /* Removed fixed height for mobile */
+  }
+
+  .state-list {
+    position: relative;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color, #eaeaea);
+  }
+
+  .state-list-container {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent wrapping on mobile */
+    gap: 1rem; /* Increased gap between items */
+    overflow-x: auto; /* Horizontal scroll on mobile */
+    padding: 0.5rem;
+    /* Fixed height for mobile */
+    height: 70px; /* Slightly increased height */
+    /* Improved scrolling experience */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .state-list-container::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .state-list-container::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color, #0066cc);
+    border-radius: 4px;
+  }
+
+  .state-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--dark-text-2);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    min-width: 120px; /* Ensure minimum width for state items */
+    justify-content: flex-start; /* Align content to the left */
+  }
+
+  .state-item:hover {
+    background-color: var(--hover-color, rgba(0, 102, 204, 0.1));
+    border-color: var(--primary-color, #0066cc);
+  }
+
+  .state-item.active {
+    background-color: var(--primary-color, #0066cc);
+    color: white;
+    font-weight: 500;
+  }
+
+  .state-item img {
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .cities-content {
+    width: 100%;
+    max-height: 500px; /* Limit height on mobile but allow content to be scrollable */
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    background-color: var(--card-background, white);
+  }
+
+  .state-cities {
+    display: none;
+    padding: 0 0.5rem;
+  }
+
+  .state-cities.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .state-cities h3 {
+    border-bottom: 2px solid var(--primary-color, #0066cc);
+    position: sticky;
+    top: 0;
+    left: 0;
+    background-color: var(--card-background, white);
+    padding: 1rem 0.5rem;
+    margin-top: 0;
+    /* z-index: 2; */
+  }
+
+  .clusterd-card-content {
+    padding: 0.5rem;
+  }
+
+  .state-cities ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .state-cities li {
+    margin: 0.8rem 0;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+
+  .state-cities li:hover {
+    background-color: var(--hover-color, rgba(0, 102, 204, 0.05));
+  }
+
+  .state-cities a {
+    color: var(--dark-text-2);
+    text-decoration: none;
+    display: inline-block;
+    width: calc(100% - 2rem);
+  }
+
+  .state-cities a:hover {
+    text-decoration: underline;
+    color: var(--primary-color, #0066cc);
+  }
+
+  .no-cities-message {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--dark-text-2);
+    font-style: italic;
+    background-color: var(--light-background, #f9f9f9);
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+
+  @media (min-width: 768px) {
+    .dashboard {
+      flex-direction: row;
+      height: 70vh; /* Fixed height only for desktop */
+      max-height: 700px;
+    }
+
+    .state-list {
+      flex: 0 0 220px;
+      border-bottom: none;
+      border-right: 1px solid var(--border-color, #eaeaea);
+      padding-right: 1rem;
+      height: 100%;
+    }
+
+    .state-list-container {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0.5rem;
+      gap: 0.5rem; /* Reset gap for desktop */
+      /* Reset fixed height for desktop */
+      height: auto;
+      max-height: 100%;
+    }
+
+    .cities-content {
+      flex: 1;
+      height: 100%;
+      max-height: none;
+      margin-left: 1rem;
+    }
+  }
+</style>
+
+<script define:vars={{ initialState: selectedState }}>
+  function updateActiveState(stateAbbr) {
+    // Update active state for state items
+    document.querySelectorAll(".state-item").forEach((item) => {
+      item.classList.toggle("active", item.dataset.state === stateAbbr);
+    });
+
+    // Update active state for state cities content
+    document.querySelectorAll(".state-cities").forEach((content) => {
+      content.classList.toggle("active", content.id === `state-${stateAbbr}`);
+    });
+
+    // Scroll active state into view in the state list (for mobile)
+    const activeStateItem = document.querySelector(
+      `.state-item[data-state="${stateAbbr}"]`,
+    );
+    if (activeStateItem) {
+      const container = document.querySelector(".state-list-container");
+      if (container) {
+        const isMobile = window.innerWidth < 768;
+        if (isMobile) {
+          // For mobile, scroll horizontally
+          container.scrollTo({
+            left: activeStateItem.offsetLeft - 20,
+            behavior: "smooth",
+          });
+        } else {
+          // For desktop, scroll vertically
+          container.scrollTo({
+            top: activeStateItem.offsetTop - 50,
+            behavior: "smooth",
+          });
+        }
+      }
+    }
+
+    // Scroll to the content section on mobile
+    if (window.innerWidth < 768) {
+      const citiesContent = document.querySelector(".cities-content");
+      if (citiesContent) {
+        setTimeout(() => {
+          citiesContent.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }, 100);
+      }
+    }
+  }
+
+  function handleStateChange(stateAbbr) {
+    // Update URL hash without triggering scroll
+    history.replaceState(null, null, `#${stateAbbr}`);
+    updateActiveState(stateAbbr);
+  }
+
+  // Handle state item clicks
+  document.querySelectorAll(".state-item").forEach((item) => {
+    item.addEventListener("click", (e) => {
+      e.preventDefault();
+      const stateAbbr = item.dataset.state;
+      if (stateAbbr) {
+        handleStateChange(stateAbbr);
+      }
+    });
+  });
+
+  // Handle hash changes (browser back/forward buttons)
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash) {
+      updateActiveState(hash);
+    }
+  });
+
+  // Initialize on page load
+  document.addEventListener("DOMContentLoaded", () => {
+    // Check if there's a hash in the URL
+    const urlHash = window.location.hash.replace("#", "");
+    const stateToActivate = urlHash || initialState;
+
+    // Initialize the active state
+    updateActiveState(stateToActivate);
+
+    // Add resize handler for responsive adjustments
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        // Re-apply active state to ensure proper scrolling on resize
+        const currentHash =
+          window.location.hash.replace("#", "") || initialState;
+        updateActiveState(currentHash);
+      }, 250);
+    });
+  });
+</script>

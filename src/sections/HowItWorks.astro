@@ -1,0 +1,136 @@
+<section>
+  <div class="content">
+    <h2>¿Cómo funcionamos?</h2>
+    <p>Encuentra el profesional perfecto en tres simples pasos</p>
+  </div>
+
+  <div class="max-width-1324 grid">
+    <div class="feature-card">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        width="44"
+        height="44"
+        stroke-width="2"
+      >
+        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path>
+        <path d="M21 21l-6 -6"></path>
+      </svg>
+      <h3>Busca</h3>
+
+      <p>
+        <small
+          >Explora nuestra red de profesionales verificados y lee reseñas de
+          clientes reales</small
+        >
+      </p>
+    </div>
+    <div class="feature-card">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        width="44"
+        height="44"
+        stroke-width="2"
+      >
+        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+        <path d="M9 12l2 2l4 -4"></path>
+      </svg>
+      <h3>Selecciona el más cercano</h3>
+
+      <p>
+        <small
+          >Elige el profesional que mejor se adapte a tus necesidades y
+          presupuesto</small
+        >
+      </p>
+    </div>
+    <div class="feature-card">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        width="44"
+        height="44"
+        stroke-width="2"
+      >
+        <path
+          d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"
+        ></path>
+        <path d="M15 7a2 2 0 0 1 2 2"></path>
+        <path d="M15 3a6 6 0 0 1 6 6"></path>
+      </svg>
+      <h3>Contacta</h3>
+
+      <p><small>A través de teléfono o Whatsapp pide un presupuesto</small></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: rgb(246, 243, 243);
+    padding: 4rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    max-width: 1324px;
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 2rem;
+    /* grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); */
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 624px) {
+    .grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .feature-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .feature-card p {
+    margin: 0.4rem 0;
+    line-height: 1;
+  }
+
+  .feature-card svg {
+    margin: 0.4rem 0;
+  }
+</style>
